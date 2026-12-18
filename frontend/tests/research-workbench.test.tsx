@@ -118,13 +118,16 @@ describe("research workbench", () => {
     }));
     const onSessions = vi.fn();
     render(<ResearchWorkbench principal={principal} research={research} onSessions={onSessions} onHome={() => undefined} />);
-    fireEvent.change(await screen.findByRole("textbox", { name: "问 BRIDGE" }), { target: { value: "Compare my rounds" } });
+    // Sending is off until the bound conversation has been read.
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "问 BRIDGE" })).toBeEnabled());
+    fireEvent.change(screen.getByRole("textbox", { name: "问 BRIDGE" }), { target: { value: "Compare my rounds" } });
     fireEvent.click(screen.getByRole("button", { name: "发送" }));
     expect(await screen.findByText("Actual registered context answer")).toBeVisible();
     expect(calls).toContain("POST /api/sessions/research-chat/messages");
     fireEvent.click(screen.getByRole("button", { name: "收起" }));
     fireEvent.click(screen.getByRole("button", { name: /^打开Protocol A v2，/ }));
     await waitFor(() => expect(calls).toContain(`GET /api/researches/${research.id}/runs/run1/conversation`));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "问 BRIDGE" })).toBeEnabled());
     fireEvent.change(screen.getByRole("textbox", { name: "问 BRIDGE" }), { target: { value: "Which version belongs to this round?" } });
     fireEvent.click(screen.getByRole("button", { name: "发送" }));
     await waitFor(() => expect(calls).toContain("POST /api/sessions/round-chat/messages"));

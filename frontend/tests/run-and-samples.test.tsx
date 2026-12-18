@@ -344,9 +344,9 @@ describe("workbench address", () => {
     const view = render(<ResearchWorkbench {...props} location={{ view: "plan", focus: libraryId(hex("p")) }} />);
     expect(await screen.findByRole("button", { name: "记录实验" })).toBeInTheDocument();
     fireEvent.click(within(screen.getByRole("navigation", { name: "位置" })).getByRole("button", { name: "培养箱" }));
-    expect(onLocate).toHaveBeenLastCalledWith({ view: "wall", focus: libraryId(hex("p")) });
+    await waitFor(() => expect(onLocate).toHaveBeenLastCalledWith({ view: "wall", focus: libraryId(hex("p")) }));
     fireEvent.click(await screen.findByRole("button", { name: /^打开Protocol A/ }));
-    expect(onLocate).toHaveBeenLastCalledWith({ view: "plan", focus: libraryId(hex("p")) });
+    await waitFor(() => expect(onLocate).toHaveBeenLastCalledWith({ view: "plan", focus: libraryId(hex("p")) }));
     view.rerender(<ResearchWorkbench {...props} location={{ view: "wall", focus: null }} />);
     expect(await screen.findByRole("heading", { name: "培养箱" })).toBeInTheDocument();
   });
