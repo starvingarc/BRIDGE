@@ -697,6 +697,13 @@ def test_semantic_relations_and_checked_feature_facts_survive_review_and_session
     done = settle_assessment(client, sid)
     state = service.load(sid)
     if not graph_bound:
+        # The assessment stops before the session leaves "running"; the issue
+        # is only presented once the session is idle again.
+        import time
+        until = time.monotonic() + 10
+        while done["status"] == "running" and time.monotonic() < until:
+            time.sleep(.05)
+            done = {**client.get(f"/api/sessions/{sid}").json(), "_assessment_state": done["_assessment_state"]}
         assert done["_assessment_state"]["stop_reason"] == "interpretation_graph_binding_unavailable"
         assert "解释与证据图的对应关系未能核实" in done["presentation"]["issue"]["user_message"]
         assert done["presentation"]["issue"]["results_state"] == "preserved"

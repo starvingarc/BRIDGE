@@ -68,9 +68,6 @@ jobs:
           python -S scripts/check_repository.py --static
           python scripts/export_schemas.py --check
 
-      - name: Run tests
-        run: python -m pytest -q --durations=20
-
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -78,12 +75,16 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
+      # Built before the backend suite: the startup tests serve frontend/dist.
       - name: Check Web preview
         working-directory: frontend
         run: |
           npm ci
           npm test
           npm run build
+
+      - name: Run tests
+        run: python -m pytest -q --durations=20
 
       - name: Verify tool discovery
         run: |

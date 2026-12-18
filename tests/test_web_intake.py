@@ -61,6 +61,7 @@ def test_confirmed_product_scope_gates_chat_and_advanced_cell_state_plans(client
         "error_id": "input_required",
         "user_message": user_message,
         "results_state": "not_available",
+        "details": [],
     }
     monkeypatch.setattr("bridge.web.service.converse", lambda *args: parse_action({
         "content": '{"action":"prepare_analysis","tool_id":"P0-02"}'}))

@@ -538,6 +538,7 @@ def test_real_fixture_request_plan_approval_execution(client, tmp_path, tool, mo
             "error_id": "confirmation_required",
             "user_message": user_message,
             "results_state": "not_available",
+            "details": [],
         }
         assert prepared["plan"] is None
         assert client.app.state.service.load(sid)["_tool_runs"] == []

@@ -21,6 +21,7 @@ This generated shortlist mirrors methods selected from the global knowledge cata
 
 ## P0-02: Cell-State Evidence
 
+- `METHOD-SCANPY-INGEST` — Scanpy ingest ([catalog record](bridge://knowledge/methods/METHOD-SCANPY-INGEST))
 - `METHOD-SCANPY-EXPRESSION-EXPLORATION` — Scanpy expression exploration ([catalog record](bridge://knowledge/methods/METHOD-SCANPY-EXPRESSION-EXPLORATION))
 - `METHOD-PYDESEQ2` — PyDESeq2 ([catalog record](bridge://knowledge/methods/METHOD-PYDESEQ2))
 - `METHOD-BRIDGE-PSEUDOBULK-REFERENCE-CORRELATION-68029D` — BRIDGE pseudobulk/reference correlation ([catalog record](bridge://knowledge/methods/METHOD-BRIDGE-PSEUDOBULK-REFERENCE-CORRELATION-68029D))
