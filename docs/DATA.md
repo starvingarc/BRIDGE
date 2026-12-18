@@ -21,7 +21,7 @@
 
 | 资源 | 当前可核查身份／来源 | 分发和访问处理 | 仍需补齐 |
 |---|---|---|---|
-| Chen 发育 reference 家族及派生模型 | 既有 registry 中 REF-CHEN-*、相关模型与 lineage 定义 | 未发表／受控；原件、逐细胞数据和模型留在受控环境 | 完整版本锁、最终注释、模型清单与再分发审批 |
+| 受控发育参考及派生模型 | 运行合同中的 `REF-CHEN-*` 等逻辑标识 | 未发表／受控；原件、逐细胞数据和模型留在受控环境 | 完整版本锁、最终注释、模型清单与再分发审批 |
 | Braun、Zeng、La Manno、Birtele 等公开来源 | registry 的 accession、论文和角色定义 | 来源入口可登记；原始及加工副本逐项核对条款 | 准确文件版本、预处理配方、hash 与可合法分发的开发子集 |
 | marker、ontology、产品角色／窗口定义 | 包内候选 YAML 与 JSON、ProductDefinition 和 MeasurementSpec 合同 | 保留现有来源与候选状态；不默认科学冻结 | 科学审阅、来源授权、跨版本兼容与角色／窗口确认 |
 | Seurat cell-cycle 资源 | 包内 v5.5.1 candidate；附 MIT 许可；SHA-256 0a5c8381d7fab6f2d7ab97bbf95af45953be4c8f49df6ec578bf2c70c75dff73 | 小型资源随包保留许可 | 场景适用性和科学验证不由许可替代 |

@@ -1,0 +1,271 @@
+1
+00:00:00,473 --> 00:00:02,068
+These two vials look alike.
+
+2
+00:00:02,068 --> 00:00:04,613
+How different could the cells inside them be?
+
+3
+00:00:05,073 --> 00:00:07,568
+Several teams are developing cell therapies
+
+4
+00:00:07,568 --> 00:00:09,362
+for Parkinson’s disease.
+
+5
+00:00:09,540 --> 00:00:12,755
+After transplantation, the aim is for cells to mature
+
+6
+00:00:12,755 --> 00:00:16,047
+into dopamine-producing neurons of the midbrain.
+
+7
+00:00:16,440 --> 00:00:18,045
+Each vial holds a mixture.
+
+8
+00:00:18,045 --> 00:00:20,468
+Which one has the cells we’re looking for?
+
+9
+00:00:21,140 --> 00:00:24,015
+BRIDGE gives us a common point of comparison.
+
+10
+00:00:24,015 --> 00:00:25,834
+The developing human brain.
+
+11
+00:00:26,307 --> 00:00:27,992
+We start with five datasets,
+
+12
+00:00:27,992 --> 00:00:30,233
+including our own from the Chen Lab.
+
+13
+00:00:30,407 --> 00:00:31,972
+They capture gene activity
+
+14
+00:00:31,972 --> 00:00:35,206
+in over three hundred thousand cells and nuclei.
+
+15
+00:00:35,507 --> 00:00:39,091
+The samples span gestational weeks five through twenty-five.
+
+16
+00:00:39,473 --> 00:00:40,918
+Where did each cell come from?
+
+17
+00:00:40,918 --> 00:00:42,482
+Which genes were active?
+
+18
+00:00:42,873 --> 00:00:46,479
+We group cells by brain region and developmental stage.
+
+19
+00:00:46,607 --> 00:00:50,554
+We connect these states using known developmental relationships.
+
+20
+00:00:51,007 --> 00:00:52,622
+Watch what happens in BRIDGE
+
+21
+00:00:52,622 --> 00:00:54,783
+when we switch from region to stage.
+
+22
+00:00:56,073 --> 00:00:57,888
+The tree shows possible paths,
+
+23
+00:00:57,888 --> 00:01:00,063
+without tracing individual cells.
+
+24
+00:01:00,807 --> 00:01:03,243
+Now let’s follow one cell from a culture.
+
+25
+00:01:03,373 --> 00:01:06,258
+Its RNA suggests a position along two axes
+
+26
+00:01:06,258 --> 00:01:08,345
+of the developing brain.
+
+27
+00:01:08,673 --> 00:01:09,718
+How mature is it?
+
+28
+00:01:09,718 --> 00:01:12,471
+Time in a dish doesn’t tell us that on its own.
+
+29
+00:01:12,773 --> 00:01:14,888
+BRIDGE combines twenty-four estimates
+
+30
+00:01:14,888 --> 00:01:17,678
+of developmental time with a separate measure
+
+31
+00:01:17,678 --> 00:01:19,153
+of cellular progress.
+
+32
+00:01:19,440 --> 00:01:21,915
+We calibrate the result in reference weeks.
+
+33
+00:01:22,607 --> 00:01:25,632
+Our example cell resembles a midbrain progenitor.
+
+34
+00:01:25,632 --> 00:01:26,810
+But which kind?
+
+35
+00:01:27,240 --> 00:01:30,045
+BRIDGE finds the fifty-one nearest reference cells
+
+36
+00:01:30,045 --> 00:01:31,870
+in that region and stage.
+
+37
+00:01:31,940 --> 00:01:33,882
+Closer matches carry more weight.
+
+38
+00:01:34,440 --> 00:01:36,155
+It looks most like an early cell
+
+39
+00:01:36,155 --> 00:01:38,665
+from a region called the midbrain floor plate.
+
+40
+00:01:39,073 --> 00:01:41,388
+That matters because, in development,
+
+41
+00:01:41,388 --> 00:01:45,047
+some of these progenitors give rise to dopamine neurons.
+
+42
+00:01:45,440 --> 00:01:47,445
+A match describes the cell today.
+
+43
+00:01:47,445 --> 00:01:49,401
+Its future is still uncertain.
+
+44
+00:01:49,740 --> 00:01:52,805
+BRIDGE also checks for support across donors.
+
+45
+00:01:52,805 --> 00:01:55,095
+Weak matches can stay unresolved.
+
+46
+00:01:55,873 --> 00:01:57,448
+Now ask the BRIDGE agent,
+
+47
+00:01:57,448 --> 00:02:00,247
+what did our differentiation protocol produce?
+
+48
+00:02:00,407 --> 00:02:02,112
+Which cell types are present?
+
+49
+00:02:02,112 --> 00:02:04,567
+How mature are they, and what might they become?
+
+50
+00:02:05,007 --> 00:02:07,982
+The agent reads the sample context and protocol,
+
+51
+00:02:07,982 --> 00:02:10,703
+then plans which evidence to retrieve.
+
+52
+00:02:10,907 --> 00:02:14,582
+Analysis tools report cell composition and maturity.
+
+53
+00:02:14,582 --> 00:02:18,139
+The agent connects these measurements to published studies.
+
+54
+00:02:18,540 --> 00:02:21,365
+In this illustration, floor plate progenitors
+
+55
+00:02:21,365 --> 00:02:23,695
+match reference cells around week nine,
+
+56
+00:02:23,695 --> 00:02:25,943
+and neuroblasts around week ten.
+
+57
+00:02:26,407 --> 00:02:29,373
+Could those progenitors become dopamine neurons?
+
+58
+00:02:29,573 --> 00:02:31,358
+The agent checks for markers
+
+59
+00:02:31,358 --> 00:02:35,185
+linked to dopamine neuron yield in earlier graft studies.
+
+60
+00:02:35,340 --> 00:02:37,655
+To find out what the cells actually become,
+
+61
+00:02:37,655 --> 00:02:39,798
+we’d need to follow them over time.
+
+62
+00:02:40,407 --> 00:02:42,669
+How does our protocol compare with others?
+
+63
+00:02:43,007 --> 00:02:46,602
+At comparable stages, do we see more floor plate progenitors?
+
+64
+00:02:46,602 --> 00:02:48,202
+Are they more mature?
+
+65
+00:02:48,202 --> 00:02:50,538
+Does the difference hold across batches?
+
+66
+00:02:51,207 --> 00:02:53,262
+Two vials can look identical.
+
+67
+00:02:53,262 --> 00:02:55,522
+Now we can compare the cells inside,
+
+68
+00:02:55,522 --> 00:02:57,629
+and decide what to test next.

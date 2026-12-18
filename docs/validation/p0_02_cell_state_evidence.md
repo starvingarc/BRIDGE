@@ -1,10 +1,7 @@
 # P0-02 Cell-State Evidence: Validation History
 
-This subject-level record preserves the complete dated receipts below.
-Each receipt's inputs, source versions, test counts and scientific limits
-apply to that historical run, not to the current main branch or a newly
-qualified method/product. Consolidation changes organization and links only;
-it does not combine evidence families or create a new validation result.
+This history summarizes public evidence from dated runs. Each result applies
+only to the inputs and versions tested. No method or product is qualified.
 
 - [P0-02 Server Integration Record](#record-p0-02-server-integration-20260811)
 - [P0-02 Cell-State Evidence Pilot](#record-p0-02-scientific-freeze-pilot-20260811)
@@ -26,12 +23,7 @@ Candidate snapshot `REF-PD-vMB-CELLSTATE-v0.2` was rebuilt from audited source a
 
 | Profile | Included observations | Samples | Selected genes | Excluded |
 |---|---:|---:|---:|---:|
-| Chen vMB scRNA L1 | 61,455 | 6 | 2,018 | 0 |
-| Chen vMB snRNA L1 | 85,465 | 6 | 2,032 | 2,002 unresolved |
-| Chen RG/Nb scRNA L2 | 14,565 | 6 | 2,036 | 25 unresolved |
-| Chen RG/Nb snRNA L2 | 505 | 5 | 2,042 | 0 |
 | La Manno fetal VM scRNA L1 | 1,210 | 7 | 2,029 | 767 unmapped |
-| Chen combined sensitivity | 146,920 | 12 | 2,028 | 2,002 unresolved |
 
 Profile, vocabulary and marker artifacts reproduce the preceding candidate snapshot byte-for-byte. The new manifest adds the complete competitor denylist and remains free of source paths. Agent runtime rejects this candidate snapshot by default; it was enabled only for this science-team validation.
 
@@ -51,9 +43,9 @@ The two OOD runs remain shadow candidate sets rather than final assignments. The
 
 ### Leakage and reproducibility checks
 
-- A 337-cell GSE76381 iPS-mDA query declared as `LAMANNO-2016` excluded the La Manno fetal reference before computation. Only the Chen primary source remained, so consensus and source-conflict measurements returned `unavailable` rather than zero.
+- A 337-cell GSE76381 iPS-mDA query declared as `LAMANNO-2016` excluded the La Manno fetal reference before computation. Only one primary source remained, so consensus and source-conflict measurements returned `unavailable` rather than zero.
 - L2 output obeyed the L1 Radial_Glia/Neuroblast parent set, and L1/L2 compositions retained separate denominators in all three main runs.
-- Reference Evidence Families were de-duplicated; the Chen combined profile remained sensitivity-only.
+- Reference Evidence Families were de-duplicated; the combined profile remained sensitivity-only.
 - All output artifact hashes, reference checksums and input hashes validated after execution.
 - Repeating the full GSE204796 request produced the same run ID and all 16 artifact hashes.
 - The full repository suite collected and passed 68 tests in the server Python 3.12 scientific environment.
@@ -85,8 +77,6 @@ regional fidelity, developmental compatibility or off-target composition.
 
 | Logical asset | Biological role | Cells/profiles |
 |---|---|---:|
-| Chen vMB scRNA L1 | Broad fetal ventral-midbrain states | 61,455 |
-| Chen RG/Nb scRNA L2 | Seven priority progenitor and neuroblast states | 11,366 |
 | GSE190729 | Cortical/cerebral OOD | 17,636 |
 | GSE221853 | Neural-crest OOD | 29,857 |
 | GSE267791 | Motor-neuron OOD | 1,341 |
@@ -101,19 +91,14 @@ marker review, method selection or proposed gates.
 
 #### Broad fetal ventral-midbrain states
 
-CellTypist and scANVI recovered many L1 labels across donor-aware internal splits.
-CellTypist had the lowest product-composition error among the inductive methods,
-while scANVI also performed well. These are development observations, not evidence
-that either method is ready for product use.
+The pilot compared L1 classifiers using donor-aware internal splits. These
+splits cannot establish external validity.
 
 #### Fine RG/Nb-derived states
 
-scANVI separated the seven L2 states more accurately than the transparent
-correlation and marker baselines. Its pilot was transductive, however, and no
-independent external label source has yet confirmed these fine states. scConform,
-used only as a prediction-set/hierarchical coverage layer over a preregistered base
-classifier, covered 83.3% of L2 true labels against a nominal 90% target. This does
-not establish a standalone OOD detector or sufficient abstention behavior.
+The L2 pilot compared scANVI with correlation and marker baselines. scANVI
+was transductive. scConform assessed hierarchical prediction-set coverage
+against a nominal 90% target. Independent fine-state validation remains open.
 
 #### Unrelated cells are still forced into known labels
 
@@ -148,7 +133,7 @@ efficacy, safety, potency, GMP release or overall quality.
 
 1. The definitions, developmental context and marker logic of all 25 states remain under review.
 2. ProductDefinitionCard and StateRoleMap are not approved, so cell-state labels cannot yet be translated into target, adjacent or off-target product roles.
-3. The 328 historical conflicts remain excluded, including 25 RG-to-Pericyte records.
+3. Historical label conflicts require review before inclusion.
 4. Current methods either force OOD assignments or lack a completed OOD assessment.
 5. Gene masking, sample-preserving downsampling and preprocessing sensitivity remain unassessed.
 6. Locked external-source and OOD tests have not run.
@@ -162,16 +147,7 @@ completed without tuning.
 Accuracy measures overall label recovery, macro-F1 gives rare states equal weight,
 and composition MAE measures error in the estimated product composition.
 
-| Method | L1 accuracy / macro-F1 / composition MAE | L2 accuracy / macro-F1 / composition MAE | Limitation for product use |
-|---|---|---|---|
-| Source-specific correlation | 0.671 / 0.583 / 0.037 | 0.531 / 0.500 / 0.088 | Forced OOD assignment |
-| Marker/program evidence | 0.427 / 0.399 / 0.080 | Not assessed | Incomplete marker cards; forced OOD assignment |
-| CellTypist custom | 0.829 / 0.799 / 0.010 | 0.747 / 0.776 / 0.045 | Forced OOD assignment |
-| scmap | 0.651 / 0.560 / 0.035 | 0.549 / 0.500 / 0.106 | OOD not assessed |
-| scANVI | 0.803 / 0.745 / 0.014 | 0.810 / 0.811 / 0.039 | Transductive pilot; OOD not assessed |
-| Symphony | 0.730 / 0.635 / 0.024 | 0.721 / 0.746 / 0.054 | OOD not assessed |
-| scConform over scANVI | 0.803 / 0.745 / 0.014 | 0.810 / 0.811 / 0.039 | Coverage 0.902 / 0.833; not independent biological evidence |
-| SingleR | No complete L1 result | Partial L2 output excluded | Exceeded the 3,600-second development budget |
+The laboratory's unpublished reference is not described in this repository.
 
 SingleR and scmap belong to the same reference-similarity evidence family.
 scConform wraps the preregistered scANVI base probabilities to assess prediction-set
@@ -182,10 +158,6 @@ source. No method was selected or frozen from this pilot.
 
 | Record | Value |
 |---|---|
-| Pilot run | `CELLSTATE-PILOT-e45ada3778e2` |
-| Evidence run | `CELLSTATE-EVIDENCE-3268ddfd0caf` |
-| Split manifest SHA-256 | `84685ea4ee2cea136ed973562c6a9a7ddd631fd9201f245befcc34e55de06504` |
-| Evidence artifact SHA-256 | `ffe78a0ba64f632b4cb25191062e91fc053de22e11bf4aa5b5f9e91a864e1590` |
 | Locked assets opened | `false` |
 | Sealed assets opened | `false` |
 | Historical local Python 3.12 suite | 171 passed, 3 warnings; diagnostic only, not current formal evidence |
@@ -296,7 +268,7 @@ holdout roots and found zero overlap with candidate fitting roles.
   from candidate development and calibration.
 - The Birtele converted H5AD is a derivative of the 13 processed matrices, not
   an independent source.
-- Chen-derived objects remain one Chen source family.
+- Derived objects remain in their parent source family.
 - Sealed `E-MTAB-14729` remains excluded and unopened; only its isolation label
   is present in the public lineage map.
 

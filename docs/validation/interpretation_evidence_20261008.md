@@ -3,7 +3,7 @@
 This record describes the interpretation and report safeguards integrated in the
 source snapshot. Detailed controlled-session receipts, model responses, input
 identities and internal revision history are not distributed here. The
-[active plan](../../plans/biological-interpretation-harness.md#evidence-bound-interpretation-and-saved-continuation)
+[active plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/biological-interpretation-harness.md#evidence-bound-interpretation-and-saved-continuation)
 owns the broader literature and human-reader acceptance work.
 
 ## Versioned behavior

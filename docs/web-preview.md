@@ -86,7 +86,7 @@ The workspace initially emphasizes conversation. **实验背景** opens existing
 intake and assessment components; **结果** opens the result reader. Results-ready
 state can foreground results until the user chooses a view. Polling preserves
 that choice. Desktop retains a conversation beside results; narrow screens use
-one selected panel. See [research workspace](research-workspace.md) for boundaries.
+one selected panel. See [research workspace](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/docs/research-workspace.md) for boundaries.
 
 Uploads are limited to eight H5AD files per conversation. The default file
 ceiling is 4 GiB, with a separate 4 GiB logical-HDF5 ceiling and a 100,000,000
@@ -910,7 +910,7 @@ Diagnostics are controlled by server configuration and authentication, not only
 hidden in the frontend. Historical reports retain their original bytes and
 version labels; current views and new exports must refer to the same evidence
 snapshot. Dialogue readability, recovery and correction still require the real
-user-flow acceptance in the [mainline plan](../plans/step7-evidence-coordinator.md).
+user-flow acceptance in the [mainline plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md).
 
 ## 产品与空间参考联动配置
 

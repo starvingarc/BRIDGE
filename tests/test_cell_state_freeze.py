@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
+from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 from scipy import sparse
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -38,6 +39,7 @@ from bridge.toolkit.contracts import (
     FreezeGateSpec,
     ReviewerSignature,
 )
+from bridge.toolkit.schemas import load_schema
 
 
 def _signature(role: str, reviewer: str) -> ReviewerSignature:
@@ -301,15 +303,92 @@ def test_biological_review_draft_covers_all_l1_and_priority_l2() -> None:
     assert review.status == "pending"
     assert review.product_definition_review_status == "pending"
     assert review.state_role_map_review_status == "pending"
-    assert review.conflict_exclusions == {
-        "historical_rg_to_pericyte": 25,
-        "historical_broad_refined_disagreement_excluding_rg_to_pericyte": 303,
-    }
-    assert sum(review.conflict_exclusions.values()) == 328
+    assert review.conflict_exclusions == {}
+    assert all(card.n_donors is None and card.n_observations is None for card in review.state_reviews)
     assert review.alias_decisions == {"Neuron_Chat": "Neuron_ChAT"}
     assert all(card.allowed_interpretations for card in review.state_reviews)
     assert all(card.forbidden_interpretations for card in review.state_reviews)
     assert {card.count_source_id for card in review.state_reviews} == {"REF-CHEN-VMB-SC-v1"}
+
+
+def test_public_review_counts_are_unavailable_and_cannot_qualify_a_state() -> None:
+    from bridge.tool_packages.p0_02_cell_state.visualization_runtime import (
+        build_source_state_evidence_matrix,
+    )
+
+    matrix, registry, _ = build_source_state_evidence_matrix("run-" + "a" * 24)
+    assert matrix.object_version == "0.3.0"
+    assert matrix.schema_ref == "bridge://schemas/cell-state-evidence-matrix-data/v0.3"
+    Draft202012Validator(load_schema(matrix.schema_ref)).validate(matrix.model_dump(mode="json"))
+    assert all(row.primary_n_observations is None for row in matrix.states)
+    for record in matrix.records:
+        if record.source_id == registry.primary_source_id:
+            assert record.evidence_state.value == "unavailable"
+            assert record.reason_codes == ["primary_count_not_disclosed"]
+
+
+@pytest.mark.parametrize("field", ["n_donors", "n_observations"])
+def test_approved_card_requires_disclosed_counts_in_both_contracts(field: str) -> None:
+    validator = Draft202012Validator(load_schema("bridge://schemas/biological-review-record/v0.1"))
+    payload = load_biological_review_draft().model_dump(mode="json")
+    card = payload["state_reviews"][0]
+    card.pop("review_status")
+    validator.validate(payload)
+    card.update(
+        review_status="approved", n_donors=1, n_observations=1,
+        positive_markers=["FIXTURE_POS"], negative_markers=["FIXTURE_NEG"],
+        review_blockers=[],
+    )
+    validator.validate(payload)
+    BiologicalReviewRecord.model_validate(payload)
+    card[field] = None
+    assert [list(error.path) for error in validator.iter_errors(payload)] == [
+        ["state_reviews", 0, field]
+    ]
+    with pytest.raises(ValidationError, match="requires disclosed counts"):
+        BiologicalReviewRecord.model_validate(payload)
+
+
+def test_matrix_version_tracks_undisclosed_state_counts(monkeypatch) -> None:
+    from bridge.tool_packages.p0_02_cell_state import visualization_runtime as runtime
+    from bridge.tool_packages.p0_02_cell_state.visualization_data import (
+        CellStateEvidenceMatrixData,
+        CellStateEvidenceMatrixRecord,
+    )
+
+    loaded = runtime._load_resources()
+    cards = loaded.payloads["biological_review"]["state_reviews"]
+    for card in cards:
+        card["n_observations"] = 0
+    for index, source in enumerate(loaded.registry.sources):
+        if source.source_id == loaded.registry.primary_source_id:
+            loaded.registry.sources[index] = source.model_copy(update={"n_observations": 0})
+    monkeypatch.setattr(runtime, "_load_resources", lambda: loaded)
+    run_id = "run-" + "a" * 24
+    matrix, _, _ = runtime.build_source_state_evidence_matrix(run_id)
+    assert matrix.object_version == "0.2.0"
+    assert matrix.schema_ref == "bridge://schemas/cell-state-evidence-matrix-data/v0.2"
+    legacy = matrix.model_dump(
+        mode="json", include=set(CellStateEvidenceMatrixData.model_fields),
+        exclude={"schema_ref", "object_version"},
+    )
+    legacy["records"] = [
+        record.model_dump(mode="json", include=set(CellStateEvidenceMatrixRecord.model_fields))
+        for record in matrix.records
+    ]
+    for profile in (CellStateEvidenceMatrixData.model_validate(legacy), matrix):
+        payload = profile.model_dump(mode="json")
+        validator = Draft202012Validator(load_schema(profile.schema_ref))
+        validator.validate(payload)
+        payload["states"][0]["primary_n_observations"] = None
+        assert not validator.is_valid(payload)
+        with pytest.raises(ValidationError, match="primary_n_observations"):
+            type(profile).model_validate(payload)
+
+    next(card for card in cards if card["level"] == "L2")["n_observations"] = None
+    mixed, _, _ = runtime.build_source_state_evidence_matrix(run_id)
+    assert mixed.object_version == "0.3.0"
+    assert sum(row.primary_n_observations is None for row in mixed.states) == 1
 
 
 def test_biological_review_cannot_be_approved_without_both_review_roles() -> None:
@@ -329,6 +408,8 @@ def test_biological_review_cannot_be_approved_without_both_review_roles() -> Non
             "positive_markers": card["positive_markers"] or ["FIXTURE_POS"],
             "negative_markers": card["negative_markers"] or ["FIXTURE_NEG"],
             "review_blockers": [],
+            "n_donors": 1,
+            "n_observations": 1,
             "review_status": "approved",
         }
         for card in payload["state_reviews"]
@@ -359,6 +440,8 @@ def test_biological_review_rejects_duplicate_reviewer_signatures() -> None:
             "positive_markers": card["positive_markers"] or ["FIXTURE_POS"],
             "negative_markers": card["negative_markers"] or ["FIXTURE_NEG"],
             "review_blockers": [],
+            "n_donors": 1,
+            "n_observations": 1,
             "review_status": "approved",
         }
         for card in payload["state_reviews"]
@@ -388,6 +471,8 @@ def test_biological_review_rejects_one_person_in_both_roles() -> None:
             "positive_markers": card["positive_markers"] or ["FIXTURE_POS"],
             "negative_markers": card["negative_markers"] or ["FIXTURE_NEG"],
             "review_blockers": [],
+            "n_donors": 1,
+            "n_observations": 1,
             "review_status": "approved",
         }
         for card in payload["state_reviews"]
@@ -2007,6 +2092,8 @@ def _write_valid_release_bundle(
                 else card["negative_markers"]
             ),
             "review_blockers": [] if card["state_id"] in approved_states else card["review_blockers"],
+            "n_donors": 1,
+            "n_observations": 1,
             "review_status": "approved" if card["state_id"] in approved_states else "pending",
         }
         for card in review_payload["state_reviews"]

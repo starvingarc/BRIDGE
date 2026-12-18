@@ -55,6 +55,16 @@
     },
     "StateReviewCard": {
       "additionalProperties": false,
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
       "properties": {
         "allowed_interpretations": {
           "items": {
@@ -119,14 +129,28 @@
           "type": "string"
         },
         "n_donors": {
-          "minimum": 0,
-          "title": "N Donors",
-          "type": "integer"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N Donors"
         },
         "n_observations": {
-          "minimum": 0,
-          "title": "N Observations",
-          "type": "integer"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N Observations"
         },
         "negative_markers": {
           "items": {
@@ -194,6 +218,16 @@
         "allowed_interpretations",
         "forbidden_interpretations"
       ],
+      "then": {
+        "properties": {
+          "n_donors": {
+            "type": "integer"
+          },
+          "n_observations": {
+            "type": "integer"
+          }
+        }
+      },
       "title": "StateReviewCard",
       "type": "object"
     }

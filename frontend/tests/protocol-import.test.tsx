@@ -4,7 +4,7 @@ import { adaptWorkbench, libraryId, sourceView } from "../src/workbench/adapt";
 import type { FormalizationDTO, ProtocolDTO, ProtocolVersionDTO, WorkbenchDTO } from "../src/workbench/objects";
 import type { Research } from "../src/types";
 
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 const hex = (c: string) => c.repeat(32);
 const research = { id: hex("e"), name: "mDA 祖细胞优化", materials: [] } as unknown as Research;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

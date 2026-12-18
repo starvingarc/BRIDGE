@@ -176,7 +176,7 @@ an anticipated result in this record.
 
 This PR is bounded engineering integration. The genuine continuous browser chain
 and same-version report download followed by confirmed correction remain open
-in the [mainline plan](../../plans/step7-evidence-coordinator.md), alongside the
+in the [mainline plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md), alongside the
 separate scientific qualification plans. Neither integration nor passing CI
 establishes those acceptance results or authorizes deployment.
 
@@ -388,9 +388,8 @@ unbounded restatement that the implemented engineering chain is still missing.
 
 The 25 source-state cards, product-role/developmental-window decisions,
 applicable program reviews and genuine biological-unit facts remain separate
-requirements. Scope approval supplies none of them. The dependency order lives
-in [Product Evidence Validation](../../plans/product-evidence-validation.md)
-and [Cell-state scientific review](../../plans/p0-02-cell-state-scientific-freeze.md).
+requirements. Scope approval supplies none of them. See the remaining scope of the
+[cell-state review](cell_state_development_20260911.md#remaining-scope).
 
 A genuine measured query → discriminating check → canonical graph update →
 same-version portrait is still required once those inputs are applicable.

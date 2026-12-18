@@ -4,7 +4,7 @@ import { adaptWorkbench, libraryId } from "../src/workbench/adapt";
 import type { ProtocolDTO, ProtocolVersionDTO, RunDTO, SampleDTO, WorkbenchDTO } from "../src/workbench/objects";
 import type { Research } from "../src/types";
 
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 const hex = (c: string) => c.repeat(32);
 const research = { id: hex("e"), name: "mDA 祖细胞优化", materials: [
   { id: hex("m"), name: "D16.h5ad", kind: "h5ad", size: 1, created_at: "", locations: ["X", "layers/counts"] },

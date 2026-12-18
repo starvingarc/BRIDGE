@@ -5,7 +5,7 @@ import type { AssessmentDTO, WorkbenchDTO } from "../src/workbench/objects";
 import { api } from "../src/api";
 import type { Research } from "../src/types";
 
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 const research = { id: "r".repeat(32), name: "mDA 祖细胞优化", materials: [] } as unknown as Research;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 

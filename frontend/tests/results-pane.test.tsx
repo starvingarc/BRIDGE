@@ -561,7 +561,7 @@ it("names the producing analysis without exposing its internal ID or rewriting a
 
 it("translates table fields and known measurement units while retaining unknown scientific terms and download identity", async () => {
   const text = "metric_id\tvalue\tnumerator\tdenominator\tunit\trelation\tcustom_measurement\n"
-    + "native_s_g2m_fraction\t0.3296323452393422\t3147\t9547\tfraction\tsupports\tTP53\n";
+    + "native_s_g2m_fraction\t0.75\t75\t100\tfraction\tsupports\tTP53\n";
   vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(text));
   const item: Artifact = {id:"readable-table",name:"exact.tsv",kind:"table",media_type:"text/tab-separated-values",tool_id:"P0-06",url:"/ignored"};
   render(<ArtifactCard sessionId="case" artifact={item} />);
@@ -571,7 +571,7 @@ it("translates table fields and known measurement units while retaining unknown 
   expect(screen.getByRole("cell", {name:"S / G2M 期细胞比例"})).toBeVisible();
   expect(screen.getByRole("cell", {name:"比例（0–1）"})).toBeVisible();
   expect(screen.getByRole("cell", {name:"支持"})).toBeVisible();
-  expect(screen.getByRole("cell", {name:"0.3296323452393422"})).toBeVisible();
+  expect(screen.getByRole("cell", {name:"0.75"})).toBeVisible();
   expect(screen.getByRole("cell", {name:"TP53"})).toBeVisible();
   expect(screen.queryByText("custom_measurement", {selector:"code"})).not.toBeInTheDocument();
   expect(screen.queryByText("原始字段名")).not.toBeInTheDocument();

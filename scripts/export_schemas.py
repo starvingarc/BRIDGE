@@ -305,6 +305,9 @@ for schema_models in (
 # Existing published snapshots stay unchanged. New versions reuse these exact
 # schema fragments instead of copying their definitions and constraints.
 SCHEMA_LINKS = {
+    "bridge://schemas/cell-state-evidence-matrix-data/v0.3": (
+        "bridge://schemas/cell-state-evidence-matrix-data/v0.2",
+    ),
     "bridge://schemas/research-report-context/v0.4": ("bridge://schemas/research-report-context/v0.3",),
     "bridge://schemas/research-report-context/v0.5": ("bridge://schemas/research-report-context/v0.4",),
     "bridge://schemas/research-analysis-snapshot/v0.4": ("bridge://schemas/research-analysis-snapshot/v0.3",),

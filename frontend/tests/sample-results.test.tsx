@@ -41,7 +41,7 @@ const qc = (patch: Partial<AnalysisDTO> = {}): AnalysisDTO => ({
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const research = { id: hex("e"), name: "研究", materials: [] } as unknown as Research;
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 
 /** Serves the workbench and one answer per read of each sample's analyses; the last answer repeats. */
 function mount(samples: SampleDTO[], analyses: Record<string, AnalysisDTO[][]>, files: Record<string, () => Response> = {}) {

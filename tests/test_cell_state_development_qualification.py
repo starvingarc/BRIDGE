@@ -53,7 +53,7 @@ def test_failed_energy_cannot_be_rescued_by_knn_or_a_passing_average():
     assert outcome["qualified_state_ids"] == []
 
 
-def test_parent_only_and_zero_observation_states_cannot_be_promoted_by_aggregate_accuracy():
+def test_parent_only_and_unavailable_states_cannot_be_promoted_by_aggregate_accuracy():
     data = sample_summary()
     data["overall"]["per_state"] += [
         {"state_id": "L2:RG_mFP", "n_true": 200, "n_assigned": 200,

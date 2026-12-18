@@ -97,13 +97,13 @@ assets:
     parent_asset_ids:
       - CHEN-vMB-scRNA
     candidate_decision: excluded_from_candidate
-    rationale: Same Chen family and modality-coupled derivative; not independent external validation.
+    rationale: Derived from the primary source and ineligible for independent validation.
   - asset_id: REF-CHEN-NEUROGENESIS-v1
     root_source_family_id: CHEN-vMB
     parent_asset_ids:
       - REF-CHEN-VMB-COMBINED-v1
     candidate_decision: excluded_from_candidate
-    rationale: Chen-derived subset; not independent external validation.
+    rationale: Derived subset ineligible for independent validation.
   - asset_id: REF-BRAUN-2023-v1
     root_source_family_id: BRAUN-2023
     parent_asset_ids: []

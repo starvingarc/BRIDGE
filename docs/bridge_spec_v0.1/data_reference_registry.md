@@ -46,43 +46,21 @@ annotation_version / preprocessing_version / checksum
 
 ## 三、Reference 血缘
 
-```mermaid
-flowchart TD
-    O["Legacy Chen scRNA 63,033"] --> F["Legacy Step1 full 2,011,383"]
-    B["Braun 2023 1,548,209"] --> F
-    Z["Zeng 2023 400,141"] --> F
-    F --> T["Step1 train 350,000"]
-    F --> H["Step1 technical holdout 100,000"]
-    F --> R["Step2 regional RG 523,478"]
-    C1["Current Chen scRNA 61,455"] --> C3["Current Chen combined reference 148,922"]
-    C2["Current Chen snRNA 87,467"] --> C3
-    C3 --> N["RG/Nb and neurogenesis derived subsets"]
-```
+组内未发表参考的规模与样本信息不在公开仓库提供。
 
 关键规则：
 
-- `61,455-cell current snapshot` 与 `63,033-cell legacy snapshot` 是同一研究来源的不同版本，不能相加。
-- `2,011,383 full`、`350,000 train`、`100,000 technical holdout` 和 `523,478 regional RG` 具有直接父子关系。
-- 100k holdout 是同来源 cell-level random holdout，只能用于软件回归和内部标签检查，不能称为独立生物验证。
+- 同一来源的不同快照和派生子集不得重复计数。同来源随机留出仅用于软件回归和标签检查。
 - 一旦某 source 进入 reference 或模型训练，该 source 的 query 子集不能再被称为完全独立验证。
 
 ## 四、核心发育 Reference
 
 | Asset ID | Assay 与材料 | 时间与真实解剖范围 | 规模 | P0 用途 | 当前状态 | 关键限制 |
 | --- | --- | --- | ---: | --- | --- | --- |
-| `REF-CHEN-VMB-SC-v1` | scRNA-seq，whole cells | GW7/8/9/12/16/20；人胚腹侧中脑 | 61,455 cells | 早期区域、祖细胞和目标/相邻程序 | `ready_freeze_required` | 需冻结样本表、annotation 和 ROI |
-| `REF-CHEN-VMB-SN-v1` | snRNA-seq，nuclei | GW14/16/18/20/24/25；人胚腹侧中脑 | 87,467 nuclei | 中晚期神经元和 DA subtype coverage | `ready_freeze_required` | 与 scRNA 为不同胚胎，不能称配对数据 |
-| `REF-CHEN-VMB-COMBINED-v1` | scRNA + snRNA integrated | 12 个非配对胚胎、10 个孕周；腹侧中脑 | 148,922 profiles | ontology、reference mapping 和发育背景 | `ready_with_caveat` | 年龄与模态耦合；正式使用前做 modality-aware sensitivity |
-| `REF-CHEN-RGNB-v1` | derived sc/sn profiles | 14 个区域 RG/Nb states | 15,095 profiles | mFP/mBIP/mBMP target 与 adjacent state | `ready_with_caveat` | 派生子集；需冻结 ontology 与 parent manifest |
-| `REF-CHEN-NEUROGENESIS-v1` | derived sc/sn profiles | vMB neurogenesis states | 83,017 profiles | DA/GABA/Glut/RG/Nb 状态与轨迹程序 | `candidate_P1` | modality/age imbalance；不是因果谱系真值 |
 | `REF-BRAUN-2023-v1` | whole-cell scRNA；论文另有 spatial | PCW5-14；第一孕期全脑多区域 | 1,548,209 cells | broad regional/off-axis background | `processed_ready` | 全脑 reference 不能替代 vMB 产品真值 |
 | `REF-ZENG-2023-v1` | scRNA；论文另有 PCW4 spatial | PCW3-12；全胚、全头、全脑 | 400,141 cells | early embryo、neural tube、brain 与 non-neural background | `processed_ready` | 本地 harmonization 的年龄和区域标签需冻结 |
 | `REF-LAMANNO-2016-v1` | human fetal VM scRNA | PCW6-11；腹侧中脑 | 1,977 fetal cells | 经典独立 VM 发育 reference | `ready_small` | 旧平台、样本量有限；需单独报告 platform shift |
 | `REF-BIRTELE-2022-v1` | fetal VM scRNA 与原代培养 | 6-11 周 post-conception；腹侧中脑 | 77,804 cells；25,032 genes；13 个 GEO samples | 原代胎儿 VM maturation external-source 候选 | `conditionally_approved_source_holdout`；P0-02 `biological_review_in_progress` | 仅允许 source-level holdout、stage-level description 与 provisional-group sensitivity；raw reads 因隐私不可用，公开记录仍不足以把 13 个矩阵无歧义映射到 biological units，当前均为 `not_estimable` replicates；不构成科学冻结 |
-
-上表 Chen vMB family 是受控、未发表的内部 reference，本 registry 未记录其公开
-accession 或 primary paper。相关 pilot 观察只能由 BRIDGE 的版本化验证记录支持，
-不能用外部论文替代内部结果证据。
 
 核心公开来源：
 
@@ -95,12 +73,6 @@ accession 或 primary paper。相关 pilot 观察只能由 BRIDGE 的版本化�
 
 | Asset ID | 父资产 | 规模 | 历史用途 | v0.1 状态 | 允许用途 |
 | --- | --- | ---: | --- | --- | --- |
-| `REF-LEGACY-CHEN-SC-v1` | Chen scRNA 旧快照 | 63,033 | Step1 中脑 anchor | `legacy_snapshot` | 版本对齐和旧模型复现 |
-| `REF-LEGACY-STEP1-FULL-v1` | legacy Chen + Braun + Zeng | 2,011,383 | whole-brain reference universe | `legacy_derived` | source lineage 审计、旧模型复现 |
-| `REF-LEGACY-STEP1-TRAIN-v1` | Step1 full | 350,000 | SCVI/SCANVI 训练输入 | `legacy_model_input` | 工程复现；新模型需重新拆分 |
-| `REF-LEGACY-STEP1-HOLDOUT-v1` | Step1 full | 100,000 | 同来源随机 holdout | `technical_holdout` | 软件回归、标签 sanity check |
-| `REF-LEGACY-STEP2-RG-v1` | Step1 full 中的 11 个 RG subtypes | 523,478 | target `RG_Mesencephalon_FP` identity | `legacy_target_reference` | 旧结果复现；新阈值需非循环验证 |
-| `REF-LEGACY-SCENICLIKE-v1` | 旧调控分析对象 | 17,527 x 4,261 | regulon/GRN/AUCell comparison | `legacy_candidate` | 血缘核实后作为独立调控通道 |
 | `REF-ADULT-BRAIN-RESERVE-v1` | 成人脑 reference reserve | 3,369,219 x 33,538 | adult-state context | `reserve` | OOD/context；不能定义胎期产品窗口 |
 
 正式实现必须为每个派生对象生成 immutable parent manifest、cell ID/hash 列表和 preprocessing record。
@@ -109,9 +81,6 @@ accession 或 primary paper。相关 pilot 观察只能由 BRIDGE 的版本化�
 
 | Asset ID | 数据 | 时间/位置 | 规模 | 当前用途 | 状态与限制 |
 | --- | --- | --- | ---: | --- | --- |
-| `REF-SPATIAL-HEB58-v1` | Visium HD，segmented profiles | GW7 人胚中脑，section 2/9 | 411,161 profiles；18,085 probes | marker 空间特异性、解剖锚定、算法可行性 | 两张切片来自同一胚胎；方向与 ROI 待冻结；不能当两个生物重复 |
-| `REF-SPATIAL-CHEN-CS-v1` | 计划中的冠状/矢状空间 | 人胚中脑；单时间点 | 数据等待返回 | donor/section-aware spatial reference | `pending_data`；返回后登记 assay、donor、section、ROI 和 QC |
-| `REF-IF-CHEN-MARKERS-v1` | IF/IHC marker validation | 人胚中脑，GW/PCW 与切面待冻结 | 进行中 | marker 解剖定位和正交支持 | 在样本、抗体批次和成像合同冻结前不进入量化 |
 | `REF-SPATIAL-ZENG-PCW4-v1` | 公开空间数据 | PCW4，全胚/全头/早期脑 | 论文级可用 | early anatomy context | 需独立下载、版本和 ROI 审计 |
 | `REF-SPATIAL-PUBLIC-RESERVE-v1` | transformed spatial objects / large R objects | 早期发育脑，具体范围逐项核实 | 多个储备对象 | P1/P2 reference swap | 当前未形成 BRIDGE-ready contract |
 
@@ -132,9 +101,6 @@ P0 中空间结果只称 `Spatial Reference Concordance`，不能称移植后宿
 | `Q-JERBER-v1` | population-scale iPSC DA，scRNA | D11/D30/D52；D52 含 rotenone block | >750,000 | donor/batch/timepoint robustness | 需按 donor、batch、condition 和 study family 去重 |
 | `Q-BRAINSTEM-TOH-v1` | midbrain organoid，scRNA | D20/D25/D30/D40/D50/D60 | 34,702；48 sequencing sublibraries（每个时间点 8 个） | 2D/3D domain shift 和时间点描述 | biological sample/organoid/replicate map 冻结前，不能把 48 sublibraries 当作 48 biological replicates；仅作 `descriptive_only` |
 | `Q-FIORENZANO-v1` | VM organoid，scRNA | D15/D30/D60/D90/D120 | 91,034 | organoid trajectory/region comparator | organoid 不与 2D product 直接总排名 |
-| `Q-SPHEREDIFF-v1` | 陈跃军组 SphereDiff，3D mDAP scRNA | D28 | v1 下游对象 9,547；上游 `count_ready` 尚不可用 | published-study-linked historical comparator | Zhang et al., Cell Stem Cell 2025 的原始序列位于受控 `HRA008865`；精确样本映射闭合前只作 `analysis_ready` 对照 |
-| `Q-MACRODIFF-v1` | 陈跃军组内部 MacroDiff，mDA protocol scRNA | D14/D21/D28 | 原始计数 78,542；v1 下游对象 57,464 | internal unpublished comparator | 六个 capture 不代表六个独立 biological preparations；公开报告仅使用聚合证据 |
-| `Q-LEGACY-MSKDA01-v1` | Studer-protocol D16 object | D16 | 原始计数 11,087；v1 下游对象 9,046 | published-protocol-linked comparator | Piao et al., Cell Stem Cell 2021 支持 MSK-DA01 方案背景，不定义该测序对象的论文数据身份 |
 
 代表文献：
 
@@ -217,11 +183,10 @@ Negative/OOD 数据检验 specificity 和拒答能力，不代表“低质量 PD
 
 | 分区 | 候选数据 | 用途 |
 | --- | --- | --- |
-| Development | Chen references、GSE204796、SISBAR、stress calibration、部分 OOD | Card、MeasurementSpec、阈值和 error curve |
+| Development | GSE204796、SISBAR、stress calibration、部分 OOD | Card、MeasurementSpec、阈值和 error curve |
 | Public locked | GSE200610、GSE227070、预注册 OOD | 算法冻结后评测 |
 | Domain shift | Jerber、Toh、Fiorenzano、La Manno | cross-source/2D/3D robustness |
-| Internal unpublished | MacroDiff、经批准的其他内部 preparations | 受控方法开发与可视化评估；公开记录限于聚合证据 |
-| Published study context | SphereDiff、Studer-protocol D16 | SphereDiff 上游为受控数据且样本映射待确认；Studer 仅以已发表方案作为 protocol context；两者均保留来源和 checksum manifest |
+| Published study context | Zhang et al. 2025，SphereDiff | 论文所列原始序列位于受控项目 `HRA008865` |
 | Graft context | GSE200610、E-MTAB-14729、GSE204796、Tiklová | 独立后验层，不训练或修改移植前分域评估分数；竞争来源仍遵守 sealed policy |
 | Competitor sealed | E-MTAB-14729 及其他竞争研究公开 query，合法取得后 | BRIDGE 全部冻结后一次性测试；进入全局 clean-room denylist |
 
@@ -229,14 +194,11 @@ Negative/OOD 数据检验 specificity 和拒答能力，不代表“低质量 PD
 
 ## 十四、待冻结事项
 
-1. Chen current 与 legacy scRNA 两个快照的 preprocessing 和 annotation 差异。
-2. combined sc/sn reference 的 feature universe、SysVI/model 版本和 modality-aware sensitivity。
-3. hEB58 两张切片的方向、ROI、segmentation 和同胚胎关系。
-4. 待返回空间数据的 donor、section、切面和时间合同。
-5. BrainSTEM 研究家族、样本、assay 和重复对象去重。
-6. MacroDiff 的 biological preparation hierarchy；SphereDiff `HRA008865` 样本与分析对象的精确对应；Studer-protocol D16 测序来源与已发表方案的边界。
-7. 各 graft 的 originating preparation、宿主、animal 和 timepoint map。
-8. 所有待核实 D/timepoint 字段不得由 Agent 按论文惯例补全。
+1. 核对参考版本、注释、模态敏感性和派生对象的血缘。
+2. 核对空间参考的 donor、section、切面和时间合同。
+3. 对 BrainSTEM 研究家族、样本、assay 和重复对象去重。
+4. 核对各 graft 的 originating preparation、宿主、animal 和 timepoint map。
+5. 所有待核实 D/timepoint 字段不得由 Agent 按论文惯例补全。
 
 
 ## 只读空间展示参考

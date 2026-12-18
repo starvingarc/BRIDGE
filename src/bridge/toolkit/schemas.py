@@ -46,6 +46,7 @@ SCHEMA_REFS = {
     "bridge://schemas/cell-state-evidence-profile/v0.3": "cell_state_evidence_profile_v3.schema.json",
     "bridge://schemas/cell-state-evidence-matrix-data/v0.1": "cell_state_evidence_matrix_data.schema.json",
     "bridge://schemas/cell-state-evidence-matrix-data/v0.2": "cell_state_evidence_matrix_data_v2.schema.json",
+    "bridge://schemas/cell-state-evidence-matrix-data/v0.3": "cell_state_evidence_matrix_data_v3.schema.json",
     "bridge://schemas/hierarchical-cell-state-visualization-data/v0.1": "hierarchical_cell_state_visualization_data.schema.json",
     "bridge://schemas/p0-02-visualization-artifact-set/v0.2": "p0_02_visualization_artifact_set_v2.schema.json",
     "bridge://schemas/expression-plot-data/v0.1": "expression_plot_data.schema.json",

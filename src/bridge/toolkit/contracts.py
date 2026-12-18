@@ -734,6 +734,21 @@ class ReviewerSignature(FrozenModel):
 
 
 class StateReviewCard(FrozenModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "if": {
+                "required": ["review_status"],
+                "properties": {"review_status": {"const": "approved"}},
+            },
+            "then": {
+                "properties": {
+                    "n_donors": {"type": "integer"},
+                    "n_observations": {"type": "integer"},
+                }
+            },
+        }
+    )
+
     state_id: str
     display_name: str
     level: Literal["L1", "L2"]
@@ -746,8 +761,8 @@ class StateReviewCard(FrozenModel):
     source_ids: list[str] = Field(min_length=1)
     count_source_id: str
     derivation_summary: str
-    n_donors: int = Field(ge=0)
-    n_observations: int = Field(ge=0)
+    n_donors: int | None = Field(ge=0)
+    n_observations: int | None = Field(ge=0)
     exploratory_markers: list[str] = Field(default_factory=list)
     confusion_states: list[str] = Field(default_factory=list)
     allowed_interpretations: list[str] = Field(min_length=1)
@@ -758,6 +773,8 @@ class StateReviewCard(FrozenModel):
     @model_validator(mode="after")
     def approved_card_requires_reviewed_markers(self) -> "StateReviewCard":
         if self.review_status == "approved":
+            if self.n_donors is None or self.n_observations is None:
+                raise ValueError("approved state review requires disclosed counts")
             if not self.positive_markers or not self.negative_markers:
                 raise ValueError("approved state review requires positive and negative markers")
             if self.review_blockers:

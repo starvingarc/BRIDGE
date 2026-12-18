@@ -59,7 +59,7 @@ const doubletProfile = (captures: { capture_id: string; n_observations: number; 
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const research = { id: hex("e"), name: "研究", materials: [] } as unknown as Research;
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 
 /** Requests the panel sends to the server, in order. */
 const posts: { url: string; body: unknown }[] = [];

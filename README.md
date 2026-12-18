@@ -1,7 +1,7 @@
 <h1 align="center">BRIDGE</h1>
 
 <p align="center">
-  <strong>A research agent for single-cell evidence in cell-therapy products.</strong>
+  <strong>A research agent for evaluating cell-therapy products and improving differentiation.</strong>
 </p>
 
 <p align="center">
@@ -31,88 +31,52 @@ products for Parkinson's disease research**.
 
 ## Latest progress
 
-### Workbench and agent update · 2026-10-21
+**December 18, 2026.** The current research build of BRIDGE is 0.4.4.
 
-The [October 21 update report (中文)](docs/updates/2026-10-21.zh-CN.md)
-covers the evaluation workflow, linked cell/developmental-tree/embryo views,
-shared conclusions, public-protocol comparisons, and the agent’s evidence lookup,
-literature search and conversation context. It includes five screenshots and the
-limitations recorded at the time.
+[![BRIDGE concept film preview](docs/assets/concept-film/film-preview.gif)](docs/assets/concept-film/bridge-concept-film.mp4)
 
-![Linked research views in the October 21 trial build](docs/assets/progress-2026-10-21/03-linked-views.jpg)
+**[Watch the 3-minute concept film](docs/assets/concept-film/bridge-concept-film.mp4)** · [Narration and sources](docs/assets/concept-film/README.md)
 
-*Historical trial-build snapshot. The report does not establish that all shown
-features are included in this public source version; mapped labels and the embryo
-view are not independent biological validation or true spatial localization.*
+Two vials of cells for Parkinson's disease look alike. The film shows how BRIDGE
+compares the cells inside them with the developing human brain. The vials and their
+readings are illustrative.
 
-### Workbench update · 2026-10-15
+### Open a sampling day from the protocol
 
-**Source update.** The workbench implementation, backend services, tests and
-setup documentation are included in this repository. Scientific references and
-user data are configured separately; the reference assets shown below are not
-bundled with the source.
+Each dish above the timeline is one sampling day. Click it to see that day's cells.
 
-The workbench brings protocols, experiment batches, samples and analysis history
-into one research space. The screenshots are actual browser captures in the
-**light theme**, using a demo account, illustrative protocols and a public
-single-cell sample. [Screenshot sources and scope](docs/assets/progress-2026-10-15/README.md).
+![Protocol timeline with culture dishes and the day 25 sample panel](docs/assets/progress-2026-12-18/protocol-and-sample.jpg)
 
-**A clearer daily workflow**
+### See where the cells sit on the fetal reference
 
-The incubator shows differentiation, expansion, frozen and grafted batches,
-together with their day, stage and scheduled operations. Login returns to the
-recent research space. Confirming a protocol records an experiment; “run another
-batch” reuses the same version, while a new draft preserves earlier experiments.
+Each row is a cell group, placed by brain region, cell type and maturity in
+gestational weeks.
 
-**Edit protocols on the timeline**
+![Day 25 cells mapped onto the fetal developmental reference](docs/assets/progress-2026-12-18/in-vitro-map.jpg)
 
-- Drag reagent timing, search the molecule library and add reagents to the
-  diagram. Dose changes for the same factor share one lane.
-- Imported protocols retain source references and fields that need review.
-  Original text opens on demand from reagent details or review items.
+### Compare protocols over time
 
-![Light-theme protocol editor and molecule library](docs/assets/progress-2026-10-15/protocol-library.jpg)
+![Floor plate lineage share of two protocols on days 16, 25 and 40](docs/assets/progress-2026-12-18/protocol-comparison.jpg)
 
-*An illustrative protocol in the actual editor. Displayed doses and schedules
-are demonstration content, not recommended experimental procedures.*
+### Ask about the cells you selected
 
-**Explore samples against the reference developmental tree**
+The conversation stays beside the figure, and counts come from tools that read the
+sample.
 
-- Sampling points open a side panel with **Mapping, QC and Records**. Same-day
-  samples can be grouped and switched without leaving the protocol.
-- Reference mapping shows where query cells project onto the configured tree;
-  stored marker expression can be used to inspect the projection.
-- Sample-level UMAP and cell-cycle exploration sit alongside reference mapping.
-  These remain descriptive analyses rather than validated cell identities.
+![Questions about a selected cell group beside its developmental tree](docs/assets/progress-2026-12-18/agent-beside-figure.jpg)
 
-![Light-theme reference developmental tree with a public sample projection](docs/assets/progress-2026-10-15/sample-mapping.jpg)
+### Follow one selection across three views
 
-*Reference-tree view with public sample
-[GSM6194010 (GSE204796)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6194010).
-The projection is a research preview, not independent biological validation.*
+![The same cells in the UMAP, the developmental tree and the embryo schematic](docs/assets/progress-2026-12-18/linked-views.jpg)
 
-**QC and previous results stay with the sample**
+All screenshots use [public single-cell samples](docs/assets/progress-2026-12-18/README.md).
 
-- Cell and gene counts, mitochondrial content, doublet candidates and cell-cycle
-  views are now collected under QC. Missing inputs and unassessed checks remain
-  explicit; missing evidence is not a passing result.
-- Records retain earlier analyses and their outputs, so a newer result does not
-  silently replace the previous evidence.
+**Source in this repository.** The code here is the 0.3.0 snapshot from October 2026. It does
+not yet include the 0.4 workbench shown above, and the developmental reference is not
+distributed.
 
-![Light-theme sample QC panel](docs/assets/progress-2026-10-15/sample-qc.jpg)
-
-*QC of the same public demonstration sample. Candidate calls and unavailable
-checks retain their stated limitations.*
-
-**Account and model controls**
-
-The development build adds account-based sign-in and provider/model settings.
-Model and thinking-effort selection sit beside the conversation input and apply
-to the next question.
-
-**Still in progress:** broader reference coverage, calibrated lineage indicators
-and independent biological validation. Atlas projections and QC do not establish
-cell function, clinical efficacy, safety or manufacturing release readiness.
+**Still in progress:** independent validation of mapped cell identities on held-out
+donors, calibration of maturity, and reader review of written conclusions.
 
 ## Get started
 

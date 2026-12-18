@@ -15,7 +15,7 @@ every later implementation. Current unfinished acceptance is in [active plans](.
 
 | Package | Version-bound validation records |
 |---|---|
-| P0-01 Input Audit & QC | [Server integration, 2026-08-10](p0_01_server_integration_20260810.md) · [QC visualization, 2026-08-28](p0_01_input_qc_visualization_20260828.md) |
+| P0-01 Input Audit & QC | [Server integration and public QC visualization checks, August 2026](p0_01_server_integration_20260810.md) |
 | P0-02 Cell-State Evidence | [Server integration, 2026-08-11](p0_02_cell_state_evidence.md#record-p0-02-server-integration-20260811) |
 | P0-03 Target Identity & Regional Fidelity | [Aggregation validation, 2026-08-25](p0_03_target_regional.md#record-p0-03-target-regional-20260825) · [Expression-method validation, 2026-08-26](p0_03_target_regional.md#record-p0-03-expression-methods-20260826) |
 | P0-04 Developmental Compatibility | [Candidate validation, 2026-08-25](p0_04_developmental_compatibility.md#record-p0-04-developmental-compatibility-v0-2) |
@@ -46,7 +46,7 @@ lineage checks do not sign the biological FreezeGate.
 - [Scope-bound assessment and privacy, 2026-09-11](step7_evidence_coordinator_20260911.md)
 - Explicit report-intent handoff, 2026-09-16 (controlled historical record; not distributed)
 
-- [Repository simplification, 2026-09-10](https://github.com/starvingarc/BRIDGE/blob/e338be7505b8b8ee97a81d9146f416af73017d8d/plans/repository-simplification.md#verification-and-remaining-gates): revision-bound engineering checks; [PR #98](https://github.com/starvingarc/BRIDGE/pull/98) tracks final CI and integration. No new scientific validation.
+- Repository simplification, 2026-09-10: revision-bound engineering checks; [PR #98](https://github.com/starvingarc/BRIDGE/pull/98) tracks final CI and integration. No new scientific validation.
 - [Private conversational Web preview, 2026-09-05](https://github.com/starvingarc/BRIDGE/blob/d3d69363c50541fb34320f703db2995edb27105e/docs/validation/web_preview_20260905.md)
 - [Visualization data contract, 2026-08-28](visualization_data_contract_20260828.md)
 - [Structured tool runtime contracts, 2026-08-13](tool_runtime_contracts.md#record-tool-runtime-structured-contracts-20260813)

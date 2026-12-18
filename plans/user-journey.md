@@ -1,7 +1,7 @@
 # 用户旅程与功能路线
 
 本文按湿实验用户实际使用 BRIDGE 的顺序，列出工作台每一步的功能、当前状态、对应 issue 与实施顺序，
-是工作台功能进度的**唯一维护源**。项目总体阶段（私有协作、发行、公网、公开发行）见 [总体路线图](../docs/ROADMAP.md)，
+是工作台功能进度的**唯一维护源**。项目总体阶段（私有协作、发行、公网、公开发行）见 [总体路线图](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/docs/ROADMAP.md)，
 界面细节见 [BRIDGE 产品设计](bridge-product-design.md)，对象与接口见 [研究内对象](research-objects.md)，
 流程决定见 [工作台流程](workbench-flow.md)。2026-10-13 建立，2026-10-14 按产品负责人的决定重排为 A–G 与 X 段。
 
@@ -31,7 +31,7 @@ GitHub 上的对应关系：每段一个 milestone（A 准备方案 … G 移植
 | Xu/Chen 中脑 DA 分化（GSE204796） | scRNA-seq，37,397 个细胞 | D8、D14、D21、D28、D35 | 4 个月移植物（scRNA） | 同一方案的时间序列、本实验室方案 |
 | Studer/Tabar Boost → Boost+（E-MTAB-14729） | scRNA-seq，26,303 个细胞 | 两个版本各 D16、D25、D40 | 1 个月与 9 个月移植物（snRNA） | 同一方案的两个版本、改版与对比、下一版草案 |
 | Storm/Parmar STEM-PD（GSE200610） | scRNA-seq，8,166 个细胞 | D18（两份） | 移植物（snRNA） | 接近临床级的参照 |
-| Zhang/Chen SphereDiff · SP3（Cell Stem Cell 2025） | scRNA-seq，33,134 个细胞 | D7、D14、D21、D28 | — | 三维分化的时间序列 |
+| Zhang/Chen SphereDiff · SP3（Cell Stem Cell 2025） | scRNA-seq | D7、D14、D21、D28 | — | 三维分化的时间序列 |
 
 - 数据来源与可用性见 [基础素材表](../docs/registries/BRIDGE_foundation_materials_matrix_20260713.tsv)；
   按该表的 `next_action` 拆分为独立的取样单元，移植物数据不进入移植前的查询集合。
@@ -219,8 +219,8 @@ GitHub 上的对应关系：每段一个 milestone（A 准备方案 … G 移植
 
 2026-10-14 产品负责人决定：分化链与映射高度重叠，不做独立判定或独立栏目。
 
-- 后端：在完整参考（自测、Braun 与 Zeng 整合的全脑对象）上做“全脑 → 中脑”分层映射；第 1 级（神经/非神经）、
-  第 2 级（中脑/非中脑）直接由映射回答，第 3 级用自测中脑图谱的精细标签（底板），第 0 级以公开 hESC 数据为阳性对照校准多能打分，
+- 后端：在全脑参考（含 Braun 与 Zeng）上做“全脑 → 中脑”分层映射；第 1 级（神经/非神经）、
+  第 2 级（中脑/非中脑）直接由映射回答，第 3 级用中脑参考图谱的精细标签（底板），第 0 级以公开 hESC 数据为阳性对照校准多能打分，
   第 4 级加 DA 程序证据。按 chain-v1-demo 规则（产品设计 §6.2）登记各级分子、分母与流失去向及版本；映射结果给出全部标签的占比。
 - 前端：映射栏顶部为漏斗，每级可下钻分子与分母；树外细胞按实际类型列出；发育树与各枝占比作为第 3–4 级的细节；
   主要数字按阶段切换（Stage I–III 与冻存为 n(C3)/N，Stage IV 与移植后为 n(C4)/N）。

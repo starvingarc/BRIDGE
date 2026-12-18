@@ -18,7 +18,7 @@
 | 资源、模型、reference、知识 | [数据与资源](docs/DATA.md)、[数据参考注册表](docs/bridge_spec_v0.1/data_reference_registry.md) |
 | 隐私、导出、安全 | [隐私与来源](docs/privacy-and-provenance.md)、[安全报告](SECURITY.md) |
 | 继续未完成工作 | [活动计划](plans/README.md)、当前分支及关联 PR；核对当前提交，不以旧状态代替现场证据 |
-| 发行或部署 | [版本与发布](docs/RELEASE.md)、[总体路线图](docs/ROADMAP.md)；部署另行授权 |
+| 发行或部署 | [版本与发布](docs/RELEASE.md)、[总体路线图](plans/user-journey.md)；部署另行授权 |
 
 ## 实现原则
 
@@ -74,7 +74,7 @@
 - 工作台 M1 的前端与后端可写范围及接口以 [研究内对象](plans/research-objects.md) 为准；接口变化先改该文档。
 - `contracts.py`、公开 Schema、Tool ID、状态枚举、`MeasurementSpec`、知识 Source ID 默认单写者。不同 Agent 不在同一工作树并发修改；整合者验证跨模块行为，不能把子 Agent 自报当作通过证据。
 - 复杂或高风险任务的计划规则见 [CONTRIBUTING](CONTRIBUTING.md#计划与文档)。已有计划先恢复或移交，不能覆盖重建；`plans/README.md` 以计划路径为唯一键。
-- 稳定事实进入 `docs/` 并从索引可达；总体阶段只维护 `docs/ROADMAP.md`，工作台功能顺序与状态只维护 `plans/user-journey.md`。文档采用项目叙述，不写会话转述、个人要求或已完成施工日记。
+- 稳定事实进入 `docs/` 并从索引可达；总体阶段与工作台功能的顺序、状态只维护 `plans/user-journey.md`。文档采用项目叙述，不写会话转述、个人要求或已完成施工日记。
 - Schema、科学边界、隐私、评分或导出规则变更时，同步更新合同、测试和稳定文档；重大不可逆决定追加 `docs/decision-log.md`，不覆盖历史。
 - 科学任务说明生物学问题、数据与对照、实际观察、评估含义和未回答问题。纯工程／文档任务说明行为变化和工程检查，不编造生物学结果。未经约定，不将待办指派给外部合作者。
 - 完成须满足代码、合同、文档一致，验证范围明确，未覆盖他人成果，声明不超出证据；完整部署或科学资格仍未验证时明确标注。

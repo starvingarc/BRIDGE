@@ -164,7 +164,7 @@ it("uses version-bound domain names and readable measurements without losing ori
   const payloads: Record<string, unknown> = {
     graph2: fixture,
     records2: { ...records, records: [{ ...record, evidence_id: cycleId, metric_id: "native_s_g2m_fraction",
-      domain_id: "proliferation_stress_response", value: 3147 / 9547, numerator: 3147, denominator: 9547, relation: "supports" }] },
+      domain_id: "proliferation_stress_response", value: 75 / 100, numerator: 75, denominator: 100, relation: "supports" }] },
     requirements: { graph_id: graph.graph_id, graph_version: 2, requirements: [{
       requirement_id: gapId, requirement_version: "1", claim_ref: { object_id: claimId, object_version: "1" },
       requirement_key: "independent_validation", state: "open", reason_codes: ["measurement_not_provided"] }] },
@@ -176,9 +176,9 @@ it("uses version-bound domain names and readable measurements without losing ori
   render(<EvidenceGraph session={{ ...session, artifacts: [graphArtifact, recordsArtifact, requirementFile, compilerFile] }} />);
   fireEvent.click(await screen.findByRole("button", { name: "观察证据 · S / G2M 期细胞比例" }));
   const detail = within(screen.getByRole("complementary", { name: "证据详情" }));
-  expect(detail.getByText(String(3147 / 9547), { selector: "dd" })).toBeVisible();
-  expect(detail.getByText("3147", { selector: "dd" })).toBeVisible();
-  expect(detail.getByText("9547", { selector: "dd" })).toBeVisible();
+  expect(detail.getByText(String(75 / 100), { selector: "dd" })).toBeVisible();
+  expect(detail.getByText("75", { selector: "dd" })).toBeVisible();
+  expect(detail.getByText("100", { selector: "dd" })).toBeVisible();
   expect(detail.getByText("比例（0–1）", { selector: "dd" })).toBeVisible();
   expect(detail.getByText("支持", { selector: "dd" })).toBeVisible();
   expect(detail.queryByText(cycleId, {exact: false})).not.toBeInTheDocument();

@@ -27,3 +27,91 @@ Package `0.1.2` adds adversarial coverage for null/blank/sentinel capture values
 Exact source SHA, wheel identities, validation logs and checksummed server-evidence manifests are recorded in the PR and private server evidence store. This tracked record deliberately does not prewrite or self-embed a wheel digest.
 
 This closeout is engineering contract evidence only. Caller declarations have not been confirmed against real manufacturing records; constant refs do not prove that every observation shares one source; and `declared` does not establish reviewed/frozen authority, biological independence, an estimand, product quality, potency, safety or release suitability.
+
+## Public QC visualization checks — 2026-08-28
+
+These engineering checks covered four static figures showing observation
+retention and eligibility, per-capture quality metrics, library complexity
+and mitochondrial fraction, and QC-flag combinations. They did not assess
+product quality or the Web interface.
+
+### GSE192405
+
+The end-to-end source run used the reviewed processed matrix for
+[GSE192405](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE192405):
+77,804 observations by 25,032 genes, grouped by 13 GEO accessions. These groups
+are treated only as caller-declared technical captures. The biological sample
+unit remains unresolved, so the 13 accessions are not counted as independent
+samples or biological replicates.
+
+The run produced 23 artifacts. The typed visualization layer contained four
+figure objects and 274 evidence records, including 273 `measured` and one `unavailable`
+record for downstream sensitivity results. Capture labels were published only
+as `capture_001` through `capture_013` and displayed as `Capture 1` through
+`Capture 13`.
+
+| Public artifact | SHA-256 |
+|---|---|
+| Typed visualization data JSON | `c0a0092e688f9faf0f771b8be8d1ad08266bd1c6120df23b00aa2f58565637ee` |
+| Table fallback TSV | `d1c31eb169aee5292a443ae7e73a8d520145d366c4d834db4bbb0724698d25f6` |
+| Visualization artifact set | `ad02cd76617b17281ca217b07da53c372c9628bf586500b71ac9126f3975691b` |
+
+The public JSON, TSV and artifact set exposed only anonymized capture labels,
+typed scientific records and checksums. All four current SVGs contained zero
+embedded raster images; PNG fallbacks were rendered at 300 dpi. Missing or
+unavailable evidence was shown explicitly with a distinct status.
+
+### GSE204796
+
+The repository's
+[foundation-materials matrix](../registries/BRIDGE_foundation_materials_matrix_20260713.tsv)
+identifies [GSE204796](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE204796)
+as a public hPSC midbrain dopaminergic differentiation time course. It is used
+here only as a supplemental multi-capture engineering stress test. The
+checksummed input object contains 37,397 cells by 33,538 genes, with raw counts
+and normalized-expression layers.
+
+| Caller-declared capture | Differentiation time | Cells |
+|---|---:|---:|
+| capture_001 | D8 | 4,013 |
+| capture_002 | D14 | 10,036 |
+| capture_003 | D21 | 10,233 |
+| capture_004 | D28 | 6,247 |
+| capture_005 | D35 | 6,868 |
+
+These captures are successive time points in one reported differentiation
+protocol. They are not treated as independent preparations, product lots or
+biological replicates. The complete panel was used to exercise the per-capture
+figure layout; D28 and D35 remain candidate product-stage query units for later
+product-facing examples.
+
+| Item | Value |
+|---|---|
+| Input SHA-256 | 679206f530f233dd85cf39e4c36cfc1c270603a4a785614513d1c22fa04474b7 |
+| Wheel SHA-256 | 52c4be95fa6f55ecbf3c1c0129112c53e2c31d773f28d8bc40c7ea82783f5b1a |
+
+The run retained all 37,397 cells. Under the selected candidate MeasurementSpec,
+37,190 were candidate-eligible and 207 carried at least one review flag. Of these, 201
+had a high mitochondrial fraction, five had high detected-gene counts, and one
+had both low detected-gene counts and a high mitochondrial fraction. The flags prompted technical review only.
+
+The real-data audit found that the first implementation stored raw medians and
+quartiles while labeling them with display-transformed units. The implementation
+now records counts as counts, detected features as genes, and expression
+fractions as fraction; log10 and percentage transformations remain confined
+to figure axes. All eight rendered SVG/PNG files remained byte-identical across
+this correction.
+
+| Public artifact | SHA-256 |
+|---|---|
+| Typed visualization data JSON | 70b37acb816b51f12c6ca8b080810e597ff72488b1bbcad65466096c78f51fd4 |
+| Table fallback TSV | f57613536fbcc684b9a987903d422ecf1decf80f9804d2f9c22012adb5e006bb |
+| Visualization artifact set | 6d6400c25ea2414fdf24d6041e20c3248fed2ab3e4f00328ab72caf53a404d1f |
+
+Gzip compression reduced the derived all-observation candidate-flag H5AD from
+3,080,543,078 to 690,995,440 bytes (77.6%). The exact compressed run took
+145.82 s wall time, 1,644.58 s CPU and 5.99 GiB peak RSS under the observed
+workload, compared with 42.09 s wall time for the initial uncompressed run. These timings apply only
+to the measured workload. The public
+visualization JSON, TSV, artifact set and SVGs used anonymized capture
+identifiers and typed aggregate records.

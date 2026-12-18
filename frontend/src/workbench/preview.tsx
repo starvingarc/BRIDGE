@@ -26,6 +26,6 @@ async function loadTree(): Promise<DevTree> {
 }
 
 void loadTree().then(tree => createRoot(document.getElementById("root")!).render(
-  <WorkbenchApp userName="wyx" researchName="mDA 祖细胞优化" protocols={demoProtocols} queue={demoQueue} tree={tree}
+  <WorkbenchApp userName="researcher" researchName="mDA 祖细胞优化" protocols={demoProtocols} queue={demoQueue} tree={tree}
     respond={respond} previewLabel={tree.synthetic ? "预览 · 示例数据 · 合成发育树" : "预览 · 示例方案 · 图谱发育树"} />,
 ));

@@ -29,11 +29,11 @@ P0 不预设某一种注释方法更优。候选方法先按相同标签、refer
 
 ### 2.2 当前标签层级
 
-| 层级 | 来源 | 规模 | 当前角色 | 状态 |
-| --- | --- | ---: | --- | --- |
-| L1 broad `cell_type` | 团队统一 vocabulary；运行时按 source-specific reference 分开支持 | 18 类 | P0 shadow 候选 | `freeze_required` |
-| L2 RG/Nb-derived states | `REF-CHEN-RGNB-v1` | 15,095 cells；14 类 | P0 正式候选 | `freeze_required` |
-| L3 neurogenesis subsubtypes | `REF-CHEN-NEUROGENESIS-SUBSUB-v1-draft` | 77,382 cells；16 类 | 细粒度候选 | `shadow` |
+| 层级 | 当前角色 | 状态 |
+| --- | --- | --- |
+| L1 broad `cell_type` | P0 shadow 候选 | `freeze_required` |
+| L2 RG/Nb-derived states | P0 正式候选 | `freeze_required` |
+| L3 neurogenesis subsubtypes | 细粒度候选 | `shadow` |
 
 L1 包含：`Astrocyte`、`Endothelial_Cell`、`Fibroblast`、`Glioblast`、`Immune_Cell`、`Neuroblast`、`Neuron_ChAT`、`Neuron_DA`、`Neuron_GABA`、`Neuron_Glut`、`Neuron_Glut_GABA`、`Neuron_OMTN`、`Neuron_Sero`、`OPC`、`Oligo`、`Pericyte`、`Radial_Glia`、`Smooth_Muscle`。
 
@@ -41,18 +41,12 @@ L2 包含：`RG_mFP`、`RG_mBMP`、`RG_mBIP`、`RG_dHyp`、`RG_dTha`、`Nb_mFP`�
 
 L3 包含：`RG_mFP`、`RG_mBMP`、`RG_mBIP`、`Nb_mFP`、`Nb_mBMP`、`Nb_mBIP`、`Neuron_DA`、`Neuron_Glut`、`Neuron_Glut_H`、`Neuron_Glut_L`、`Neuron_Glut_N`、`Neuron_Glut_P`、`Neuron_Glut_S`、`Neuron_Glut_GABA`、`Neuron_GABA`、`Neuron_GABA_O`。
 
-`Neuron_Chat` 已统一为 `Neuron_ChAT`。首版 scRNA 中 `Neuron_ChAT` 和 `Neuron_Glut_GABA` 无观测，保持 `unavailable`；另有 303 个普通 broad/refined 层级冲突和 25 个独立的 `Radial_Glia -> Pericyte` 冲突（合计 328）被排除并保留审计。
+`Neuron_Chat` 已统一为 `Neuron_ChAT`。层级冲突须排除并保留审计记录。公开审阅草稿中的 `n_donors` 和 `n_observations` 为 `null` 时表示未披露，图中相应计数不可用，不能解释为零。状态是否可用于候选分析由发布草稿逐项列明。
 
 ## 3. Reference Inventory
 
 | Reference ID | assay 与范围 | 规模 | 主要用途 | 限制 |
 | --- | --- | ---: | --- | --- |
-| `REF-CHEN-VMB-SC-v1` | scRNA-seq；GW7/8/9/12/16/20；人腹侧中脑 | 61,455 | 早期区域、祖细胞及 target/adjacent evidence | 与 snRNA 不是配对纵向数据 |
-| `REF-CHEN-VMB-SN-v1` | snRNA-seq；GW14/16/18/20/24/25；人腹侧中脑 | 87,467 | 中晚期神经元与 DA 状态 | 与胎龄耦合，需模态敏感性分析 |
-| `REF-CHEN-VMB-COMBINED-v1` | scRNA + snRNA 派生对象；GW7-GW25 | 148,922 | 跨模态 sensitivity view | source 对象的并集，不是独立证据，不进入来源共识 |
-| `REF-CHEN-RGNB-v1` | combined 的 RG/Nb 派生子集 | 15,095 | L2 区域和谱系状态 | 父子层级待人工复核 |
-| `REF-CHEN-NEUROGENESIS-v1` | combined 的 neurogenesis 派生子集 | 83,017 | 发育和轨迹背景 | 不代表 causal lineage truth |
-| `REF-CHEN-NEUROGENESIS-SUBSUB-v1-draft` | neurogenesis 的 vMB 派生子集 | 77,382 | L3 shadow evidence | 模型版本和命名依据待冻结 |
 | `REF-LAMANNO-2016-v1` | scRNA-seq；PCW6-11；人胎腹侧中脑 | 1,977 | scRNA 小型独立 VM primary source | 平台较旧、样本量有限 |
 | `REF-BIRTELE-v1` | 人胎腹侧中脑 scRNA 与原代培养；6-11 周 post-conception | 13 个 GEO samples；processed CSV 可用 | external-source VM reference 候选 | 转换器及验证过的 conversion manifest 已建立；raw reads 因隐私不可用；资产仍为 `conditionally_approved_source_holdout` / `biological_review_in_progress`，不构成 state 或 method freeze |
 | `REF-BRAUN-2023-v1` | scRNA-seq；PCW5-14；第一孕期全脑 | 1,548,209 | 全脑区域与 off-axis 背景 | 不能替代腹侧中脑产品定义 |
@@ -62,7 +56,7 @@ L3 包含：`RG_mFP`、`RG_mBMP`、`RG_mBIP`、`Nb_mFP`、`Nb_mBMP`、`Nb_mBIP`�
 
 ## 4. 分析流程
 
-本节的 reference/marker 辅助 baseline 包含两条互补通道：source-specific pseudobulk Spearman/cosine support，以及版本化 marker/program evidence。它们分别保存，不转换为概率、不按工具数投票，也不设置未经验证的 OOD 阈值。这里的 pseudobulk correlation 是 sample-by-label reference similarity summary，不是 replicate-aware differential-expression inference，不输出 DE effect 或 FDR。scRNA 与 snRNA 使用独立 `MeasurementSpec`；Chen combined 对象只作 sensitivity。
+本节的 reference/marker 辅助 baseline 包含两条互补通道：source-specific pseudobulk Spearman/cosine support，以及版本化 marker/program evidence。它们分别保存，不转换为概率、不按工具数投票，也不设置未经验证的 OOD 阈值。这里的 pseudobulk correlation 是 sample-by-label reference similarity summary，不是 replicate-aware differential-expression inference，不输出 DE effect 或 FDR。scRNA 与 snRNA 使用独立 `MeasurementSpec`；跨模态整合对象只作 sensitivity。
 
 ```mermaid
 flowchart LR

@@ -543,7 +543,7 @@ def _typed_component(
     figure_family: str,
     default_role: FigureRole = FigureRole.SUPPORTING,
     tool_id: str = "P0-01",
-    data_schema_ref: str = "bridge://schemas/qc-visualization-data/v0.1",
+    data_schema_ref: str | tuple[str, ...] = "bridge://schemas/qc-visualization-data/v0.1",
 ) -> FigureComponentSpec:
     return FigureComponentSpec(
         component_id=component_id,
@@ -554,7 +554,9 @@ def _typed_component(
         producer_tool_ids=[tool_id],
         registry_state=FigureRegistryState.TYPED_CANDIDATE,
         default_role=default_role,
-        data_schema_refs=[data_schema_ref],
+        data_schema_refs=(
+            [data_schema_ref] if isinstance(data_schema_ref, str) else list(data_schema_ref)
+        ),
         surfaces=[FigureSurface.STATIC_EXPORT, FigureSurface.TABLE],
         required_fallbacks=[
             "table",
@@ -688,7 +690,10 @@ _DEFAULT_COMPONENTS = (
         ),
         figure_family="source_state_evidence_matrix",
         tool_id="P0-02",
-        data_schema_ref="bridge://schemas/cell-state-evidence-matrix-data/v0.2",
+        data_schema_ref=(
+            "bridge://schemas/cell-state-evidence-matrix-data/v0.2",
+            "bridge://schemas/cell-state-evidence-matrix-data/v0.3",
+        ),
     ),
     _typed_component(
         "bridge.target-regional.product-roles",

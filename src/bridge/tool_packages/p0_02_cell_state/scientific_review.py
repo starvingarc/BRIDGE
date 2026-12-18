@@ -80,6 +80,9 @@ class CellStateDevelopmentReview(FrozenModel):
             or self.vocabulary_ref != legacy["vocabulary_ref"]
         ):
             raise ValueError("legacy_review_binding_mismatch")
+        release = yaml.safe_load(
+            files(_RESOURCE_PACKAGE).joinpath("release_manifest_v1.0_draft.yaml").read_bytes()
+        )["per_state_release"]
         old_cards = {row["state_id"]: row for row in legacy["state_reviews"]}
         rows = {row.state_id: row for row in self.state_reviews}
         if len(rows) != len(self.state_reviews) or set(rows) != set(old_cards):
@@ -91,8 +94,10 @@ class CellStateDevelopmentReview(FrozenModel):
             if not set(row.source_ids).issubset(sources):
                 raise ValueError("review_source_not_registered")
             old = old_cards[row.state_id]
-            if old["n_observations"] == 0 and row.decision != "unavailable":
-                raise ValueError("zero_observation_state_must_remain_unavailable")
+            if row.decision != "unavailable" and (
+                old["n_observations"] == 0 or release.get(row.state_id) != "shadow"
+            ):
+                raise ValueError("unavailable_state_cannot_be_promoted")
             if row.parent_state_id is not None:
                 if row.parent_state_id not in old.get("parent_state_ids", []):
                     raise ValueError("review_parent_not_source_bound")
