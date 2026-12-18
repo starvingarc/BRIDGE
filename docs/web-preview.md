@@ -129,9 +129,8 @@ for administrators using normal research routes.
 
 In this storage-only increment, approval records consent but does not launch a
 mapping worker or produce an assessment. Mapping execution and document-to-draft
-import remain separate work. The molecule catalog is read from the existing
-examples/protocol-visualization/molecules/data/catalog.json in source installations;
-if that optional resource is absent, non-null catalog links are refused while
+import remain separate work. Source and packaged applications use the same reviewed catalog at
+`src/bridge/resources/molecules.json`. If it is unavailable, non-null catalog links are refused while
 manual reagent text and null links remain usable. No catalog entry is inferred by name.
 
 ## Researcher response and diagnostics

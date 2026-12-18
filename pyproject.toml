@@ -109,7 +109,7 @@ where = ["src"]
 "bridge.tool_packages.p0_06_proliferation_stress_response" = ["resources/seurat-cell-cycle-v5.5.1-candidate.json", "resources/seurat-cell-cycle-LICENSE.txt"]
 "bridge.tool_packages.p0_08_evidence_sufficiency.resources" = ["*.json"]
 "bridge.tool_packages.p0_10_claim_verifier.resources" = ["*.json"]
-"bridge.resources" = ["*.json.gz"]
+"bridge.resources" = ["*.json.gz", "molecules.json"]
 "bridge.resources.schemas" = ["*.json"]
 
 [tool.pytest.ini_options]

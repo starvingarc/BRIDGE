@@ -13,7 +13,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory examples/protocol-visua
 ## 维护源与产物
 
 - `organoid-flow.html`：人工维护的最终参考流程、公开文献条件和交互。
-- `molecules/data/catalog.json`：唯一人工维护的小分子信息源，含来源、原文浓度、窗口、疑点、结构身份与图文件映射。32 个条目有 72 条方法记录；24 个文献条目中 20 个直接关联记录，其余为背景/交叉核对。
+- [小分子目录](../../src/bridge/resources/molecules.json)：唯一人工维护的小分子信息源，含来源、原文浓度、窗口、疑点、结构身份与图文件映射。32 个条目有 72 条方法记录；24 个文献条目中 20 个直接关联记录，其余为背景/交叉核对。
 - `molecules/assets/`：从注明的结构来源用 RDKit 绘制；每个分子有紧凑、完整、透明三版 SVG/PNG，共 192 个文件。图示通常为母体，不用于商品盐型或水合物称量。
 - `molecules/index.html`：确定性生成的离线图鉴，不手改。更新资料后运行 `python3 examples/protocol-visualization/scripts/build_gallery.py`。
 - `assets/morphology/` 与 `assets/categories/`：AI 辅助形态及类别插图；各自 README 保留依据与提示词。
