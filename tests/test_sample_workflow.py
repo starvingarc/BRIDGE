@@ -23,7 +23,8 @@ def wait_workflow(client, rid, sid):
     while time.monotonic() < deadline:
         current = next(s for s in request(client, "GET", base(rid) + "/workbench")["samples"] if s["id"] == sid)
         workflow = current.get("workflow")
-        if workflow and workflow["status"] != "running":
+        # The snapshot may predate the agent's outcome, so wait for a settled state.
+        if workflow and workflow["status"] != "running" and workflow["agent_state"] not in {"pending", "scheduled"}:
             service = client.app.state.service
             if not service.atlas_mapping.has_pending(sid) and (
                     not current["session_id"] or not service.execution.has_pending(current["session_id"])):
