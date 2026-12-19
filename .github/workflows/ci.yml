@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ANNOY_PORTABLE_ARGS: "-D_CRT_SECURE_NO_WARNINGS,-fpermissive,-O3,-ffast-math,-fno-associative-math,-DANNOYLIB_MULTITHREADED_BUILD,-std=c++14"
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -54,6 +57,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
+          # annoy compiles for the build machine's CPU by default, and the cached
+          # wheel then crashes on other runners.
+          ANNOY_COMPILER_ARGS="$ANNOY_PORTABLE_ARGS" \
+            python -m pip install --no-cache-dir "annoy==1.17.3"
           python -m pip install ".[qc,test,freeze,evidence,target-regional,developmental,process,web]"
 
       - name: Build and install wheel
@@ -163,6 +170,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
+          # annoy compiles for the build machine's CPU by default, and the cached
+          # wheel then crashes on other runners.
+          ANNOY_COMPILER_ARGS="$ANNOY_PORTABLE_ARGS" \
+            python -m pip install --no-cache-dir "annoy==1.17.3"
           python -m pip install ".[qc,test,freeze,evidence,target-regional,developmental,process,web]"
 
       - name: Build and install wheel
