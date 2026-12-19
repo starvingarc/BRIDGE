@@ -49,10 +49,13 @@ def objects(client):
 def wait_mapping(client, rid, sid):
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
+        # The worker frees its task slot, then may hand the sample to the agent, which takes a
+        # slot again. Wait for the worker first, then the slot, and only then read the result.
+        service = client.app.state.service
+        settled = not service.atlas_mapping.has_pending(sid) and not service.quotas.tasks
         board = request(client, "GET", base(rid) + "/workbench")
         s = next(s for s in board["samples"] if s["id"] == sid)
-        # The status settles just before the worker gives its task slot back.
-        if s["status"] != "mapping" and not client.app.state.service.quotas.tasks:
+        if settled and s["status"] != "mapping":
             return s, board
         time.sleep(0.1)
     pytest.fail("mapping did not settle")
