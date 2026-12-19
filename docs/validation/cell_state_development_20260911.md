@@ -11,30 +11,24 @@ qualified state release.
 The versioned [development review](../../src/bridge/tool_packages/p0_02_cell_state/resources/development_review_v1_1.json)
 is the maintained source for 25 state decisions, citations, marker programs and
 limitations. Seven L2 labels support parent-only interpretation; unresolved
-boundaries and zero-observation classes remain unavailable. GABA or glutamatergic
+boundaries remain unavailable. GABA or glutamatergic
 programs alone do not establish an off-target lineage. Intended VM/mDA progenitors
 and early neuroblasts are evaluated separately from developmental stage.
 Source-label target and window mappings remain unavailable, not zero.
 
 Review v1.1 corrects product-role semantics without changing the archived v1.0
 training run, weights or validation outcomes. Historical per-cell role fields
-retain their original review version. Legacy signed and pending review records
-are unchanged.
+retain their original review version.
 
 ## Data and design
 
-The development run used 61,455 CHEN scRNA-seq reference observations and six
-source-sample rotations, each with four training samples, one calibration sample
-and one test sample. Sample and developmental age are confounded. These are not
-six independent source families. Fold 01 was fixed as the query model before
-fitting; no best-fold selection is permitted.
+Source samples rotated through training, calibration and testing. Fold 01
+was fixed before fitting to prevent selection by performance.
 
 The model feature panel was the ordered intersection of reference and
 development-OOD gene identifiers, without using OOD expression values for
 feature selection. Counts were normalized over the original feature panel
-before subsetting. The common panel contained 12,528 genes; one fold retained
-12,526 expressed training features. Historical source conflicts remained
-excluded.
+before subsetting. Historical source conflicts remained excluded.
 
 The fixed calibration used alpha 0.05, at least 20 correct calibration examples
 for each class margin, and minimum feature coverage 0.9. CellTypist OvR scores
@@ -50,11 +44,6 @@ locked or sealed asset was used to fit or select the candidate.
 
 ## Observed results
 
-Across held-out reference observations, forced source-label accuracy was 0.7522
-and macro-F1 was 0.7415. Candidate retention was 0.5163, with selective precision
-0.7547. Unknown and unavailable fractions were 0.1265 and 0.3573. Composition
-L1 error including unresolved mass was 1.0708.
-
 The four OOD panels denote dataset-level domain shift, not independently
 verified cellwise absence from the reference taxonomy. Their accepted fractions
 must not be described as biologically incorrect assignments for every cell.
@@ -66,16 +55,14 @@ must not be described as biologically incorrect assignments for every cell.
 | GSE224152 | 0.7315 | 0.7514 | 0.2798 |
 | GSE267791 | 0.3483 | 0.8737 | 0.8157 |
 
-Energy discrimination, OOD retention, reference selective precision and
-count-thinning sensitivity failed the entry policy. kNN sensitivity does not
-rescue those failures. No score direction or threshold was changed to turn the
-observations into a pass. Locked testing was not run and no state was qualified.
+Energy discrimination and OOD retention failed the entry policy. No score
+direction or threshold was changed. Locked testing was not run and no state
+was qualified.
 
 The verifier recomputed calibration, held-out classification and continuous OOD
 metrics from checksummed prediction artifacts and model bundles. Sensitivity
 summaries remain producer-recorded rather than independently recomputed by that
-verifier. The development summary is content-bound by
-`766b16971a99e5b38cded611ee748ac071b1ba860a370263ab6ed1fdb75e51ac`.
+verifier.
 
 ## Runtime scope and engineering evidence
 

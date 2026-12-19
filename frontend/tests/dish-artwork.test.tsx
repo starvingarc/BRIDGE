@@ -19,7 +19,7 @@ describe("culture dish artwork", () => {
   });
 
   it("shows each card's dish and marks only growing cultures as live", () => {
-    const { container } = render(<Incubator userName="wyx" queue={[]} onOpen={() => undefined}
+    const { container } = render(<Incubator userName="researcher" queue={[]} onOpen={() => undefined}
       protocols={[culture("growing", { day: 20 }), culture("frozen", { state: "frozen" })]} />);
     expect(screen.getByRole("button", { name: /^打开growing/ })).toBeInTheDocument();
     const dishes = [...container.querySelectorAll<HTMLElement>(".wb-dish")];

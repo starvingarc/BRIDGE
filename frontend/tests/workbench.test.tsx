@@ -32,14 +32,14 @@ describe("workbench stages", () => {
 describe("incubator", () => {
   it("lists only runs that have something to do today", () => {
     const idle = { ...demoProtocols[0], id: "idle", name: "无事的一轮", today: "", lead: undefined };
-    render(<Incubator userName="wyx" protocols={[demoProtocols[0], idle]} queue={[]} onOpen={() => undefined} />);
+    render(<Incubator userName="researcher" protocols={[demoProtocols[0], idle]} queue={[]} onOpen={() => undefined} />);
     const today = screen.getByRole("list", { name: "今天" });
     expect(today).toHaveTextContent("取样后换液");
     expect(today).not.toHaveTextContent("无事的一轮");
   });
 
   it("shows one dish per protocol and filters by state", () => {
-    render(<Incubator userName="wyx" protocols={demoProtocols} queue={demoQueue} onOpen={() => undefined} />);
+    render(<Incubator userName="researcher" protocols={demoProtocols} queue={demoQueue} onOpen={() => undefined} />);
     expect(screen.getAllByRole("button", { name: /^打开/ })).toHaveLength(demoProtocols.length);
     expect(screen.getByRole("button", { name: /示例方案 A v3，D16 · Stage III，底板祖细胞/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "已移植" }));
@@ -47,7 +47,7 @@ describe("incubator", () => {
   });
 
   it("keeps queued analyses pending until confirmed", () => {
-    render(<Incubator userName="wyx" protocols={demoProtocols} queue={demoQueue} onOpen={() => undefined} />);
+    render(<Incubator userName="researcher" protocols={demoProtocols} queue={demoQueue} onOpen={() => undefined} />);
     const run = screen.getAllByRole("button", { name: "运行" })[0];
     fireEvent.click(run);
     expect(run).toHaveTextContent("已提交");
@@ -56,7 +56,7 @@ describe("incubator", () => {
 });
 
 describe("workbench navigation", () => {
-  const app = (onLocate = vi.fn()) => render(<WorkbenchApp userName="wyx" researchName="示例研究" protocols={demoProtocols} queue={[]}
+  const app = (onLocate = vi.fn()) => render(<WorkbenchApp userName="researcher" researchName="示例研究" protocols={demoProtocols} queue={[]}
     tree={syntheticTree()} respond={() => ({ text: "" })} onLocate={onLocate} />);
 
   it("keeps the rail to the incubator, the comparison and reports", () => {

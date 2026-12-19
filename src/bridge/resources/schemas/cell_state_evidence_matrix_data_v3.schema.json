@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "CellStateEvidenceRowV3": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/evidence_ids"
+        },
+        "level": {
+          "enum": [
+            "L1",
+            "L2"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "order": {
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "primary_n_observations": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Primary N Observations"
+        },
+        "review_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Notes",
+          "type": "array"
+        },
+        "review_state": {
+          "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/review_state"
+        },
+        "row_group": {
+          "minLength": 1,
+          "title": "Row Group",
+          "type": "string"
+        },
+        "state_id": {
+          "pattern": "^L[12]:[A-Za-z0-9_]+$",
+          "title": "State Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_id",
+        "display_name",
+        "level",
+        "row_group",
+        "order",
+        "primary_n_observations",
+        "review_state",
+        "evidence_ids"
+      ],
+      "title": "CellStateEvidenceRowV3",
+      "type": "object"
+    }
+  },
+  "$id": "bridge://schemas/cell-state-evidence-matrix-data/v0.3",
+  "additionalProperties": false,
+  "properties": {
+    "alt_text": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/alt_text"
+    },
+    "denominator": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/denominator"
+    },
+    "denominator_unit": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/denominator_unit"
+    },
+    "evidence_ids": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/evidence_ids"
+    },
+    "limitations": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/limitations"
+    },
+    "long_description": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/long_description"
+    },
+    "matrix_scope": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/matrix_scope"
+    },
+    "object_version": {
+      "const": "0.3.0",
+      "default": "0.3.0",
+      "title": "Object Version",
+      "type": "string"
+    },
+    "primary_source_id": {
+      "title": "Primary Source Id",
+      "type": "string"
+    },
+    "primary_source_semantics": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/primary_source_semantics"
+    },
+    "producer_run_ref": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/producer_run_ref"
+    },
+    "profile_id": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/profile_id"
+    },
+    "query_dependent": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/query_dependent"
+    },
+    "records": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/records"
+    },
+    "review_state": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/review_state"
+    },
+    "runtime_reference_selection_represented": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/runtime_reference_selection_represented"
+    },
+    "schema_ref": {
+      "const": "bridge://schemas/cell-state-evidence-matrix-data/v0.3",
+      "default": "bridge://schemas/cell-state-evidence-matrix-data/v0.3",
+      "title": "Schema Ref",
+      "type": "string"
+    },
+    "scientific_status": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/scientific_status"
+    },
+    "source_registry_ref": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/source_registry_ref"
+    },
+    "source_registry_sha256": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/source_registry_sha256"
+    },
+    "sources": {
+      "$ref": "bridge://schemas/cell-state-evidence-matrix-data/v0.2#/properties/sources"
+    },
+    "states": {
+      "items": {
+        "$ref": "#/$defs/CellStateEvidenceRowV3"
+      },
+      "minItems": 1,
+      "title": "States",
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile_id",
+    "producer_run_ref",
+    "primary_source_id",
+    "review_state",
+    "denominator",
+    "sources",
+    "states",
+    "records",
+    "evidence_ids",
+    "limitations",
+    "alt_text",
+    "long_description",
+    "source_registry_ref",
+    "source_registry_sha256"
+  ],
+  "title": "CellStateEvidenceMatrixDataV3",
+  "type": "object"
+}

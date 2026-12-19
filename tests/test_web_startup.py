@@ -36,6 +36,8 @@ def _env(config: Path, *, state: Path | None = None) -> dict[str, str]:
         )
     }
     env["BRIDGE_START_CONFIG"] = str(config)
+    # An installed package has no checkout to find the built frontend in.
+    env["BRIDGE_WEB_STATIC_DIR"] = str(ROOT / "frontend/dist")
     if state is not None:
         env["XDG_STATE_HOME"] = str(state)
     return env

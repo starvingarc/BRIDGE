@@ -10,7 +10,7 @@
 | 适用范围 | 研究用途的细胞治疗产品转录组评估；PD hPSC-mDA 为首个实例 |
 | 文档权威性 | 本文档是 BRIDGE 当前唯一主规范；Registry 和 Task Card 是受其约束的实施附件 |
 
-> **当前实现边界：** BRIDGE 已有 12 个确定性 P0 工具包。私有 Web 在既定范围内已验收研究问题、资料、必要追问、来源事实确认、范围/资源审批与 QC，并提供可核对的 protocol 表示。同一真实保存案例的五域、解释引用、版本化报告与名称更正已完成工程走查；湿实验研究者独立走查、内部 comparator 选择和 qualified report/export 仍待验收。工程走查不验证自由文本的全部科学表述。当前没有冻结 P0 ScoreContract，所有活动模块保持 domain_score=null。精确证据见[验证记录](validation/README.md)，剩余科学工作见[活动计划](../plans/product-evidence-validation.md)。
+> **当前实现边界：** BRIDGE 已有 12 个确定性 P0 工具包。私有 Web 在既定范围内已验收研究问题、资料、必要追问、来源事实确认、范围/资源审批与 QC，并提供可核对的 protocol 表示。同一真实保存案例的五域、解释引用、版本化报告与名称更正已完成工程走查；湿实验研究者独立走查、内部 comparator 选择和 qualified report/export 仍待验收。工程走查不验证自由文本的全部科学表述。当前没有冻结 P0 ScoreContract，所有活动模块保持 domain_score=null。精确证据见[验证记录](validation/README.md)，剩余科学工作见[活动计划](../plans/README.md)。
 
 ## 目录
 
@@ -138,17 +138,12 @@ BRIDGE 已整理的数据分为六类。各类数据的角色不同，不会因�
 
 | 数据家族 | Assay 与材料 | 发育时间与解剖范围 | 当前规模 | 主要用途 | 状态与限制 |
 | --- | --- | --- | ---: | --- | --- |
-| Chen vMB scRNA | scRNA-seq，whole cells | GW7/8/9/12/16/20；人胚腹侧中脑 | 61,455 cells | 早期区域、祖细胞和目标/邻近程序 | `available`；需冻结样本表、ROI 和 annotation |
-| Chen vMB snRNA | snRNA-seq，nuclei | GW14/16/18/20/24/25；人胚腹侧中脑 | 87,467 nuclei | 中晚期神经元和 DA subtype coverage | `available`；与 scRNA 为不同胚胎 |
-| Chen vMB combined | scRNA-seq + snRNA-seq 整合对象 | 12 个非配对胚胎、10 个孕周；腹侧中脑 | 148,922 profiles | state ontology、reference mapping 和发育背景 | 派生对象；年龄与模态存在混杂 |
-| Chen RG/Nb states | 从 Chen sc/sn 派生的状态集 | 腹侧中脑；14 个区域 RG/Nb states | 15,095 profiles | mFP/mBIP/mBMP 目标和邻近状态 | 不作为独立 reference 计数 |
-| Chen neurogenesis states | 从 Chen sc/sn 派生的神经发生状态集 | 腹侧中脑发育 | 83,017 profiles | DA/GABA/Glut/RG/Nb 状态和发育程序 | candidate；不是因果谱系真值 |
 | Braun et al., 2023 (`EGAS00001004107`; HCA `cbd2911f-252b-4428-abde-69e270aefdfc`) | scRNA-seq；论文另含 spatial | PCW5-14；第一孕期全脑多区域 | 1,548,209 cells | 全脑区域和广谱离轴背景 | `available`；全脑 reference 不替代 vMB reference |
 | Zeng et al., 2023 (`GSE155121`) | scRNA-seq；PCW4 10x spatial | PCW3-12；全胚、全头和全脑 | 400,141 human cells | 早期胚胎、神经管、脑和非神经背景 | `available`；区域与年龄标签需冻结 |
 | La Manno et al., 2016 (`GSE76381`) | 人胎 VM scRNA-seq | PCW6-11；腹侧中脑 | 1,977 fetal cells | 独立经典 VM 发育 reference | `available`；旧平台且样本量较小 |
 | Birtele et al., 2022 (`GSE192405`) | 人胎 VM scRNA-seq 与原代培养 | 6-11 周 post-conception；腹侧中脑 | 13 个 GEO samples；processed CSV 可用 | 原代胎儿 VM maturation external-source 候选 | `converted_conditionally_approved`；raw reads 不公开；仅允许 source/stage-level holdout 与 provisional-group sensitivity，不允许 biological-replicate 或 donor-level inference |
 
-旧 Step1 reference 由 Chen legacy scRNA、Braun 和 Zeng 构建，full object 为 2,011,383 profiles。其 350,000-cell train、100,000-cell technical holdout 和 523,478-profile regional RG 仅用于旧流程复现、软件回归和血缘审计，不视为新 BRIDGE 的独立生物学验证。
+组内未发表参考的规模与样本信息不在公开仓库提供。
 
 ### 2.3 主要移植前 mDA 产品样数据
 
@@ -162,18 +157,12 @@ BRIDGE 已整理的数据分为六类。各类数据的角色不同，不会因�
 | Jerber population-scale iPSC DA (`EGAS00001002885`; `EGAD00001006157`) | 215 条 iPSC lines；pooled 2D mDA 分化 | scRNA-seq；D11/D30/D52，D52 含 rotenone block | 765,851 cells | donor、batch、timepoint 和扰动鲁棒性 | `available`；需按 donor/batch/condition 去重 |
 | BrainSTEM Toh (`GSE281535`) | hPSC；3D midbrain organoid；midbrain/mDA lineage | scRNA-seq；D20/D25/D30/D40/D50/D60 | 34,702 cells；48 sequencing sublibraries，每个时间点 8 个 | 2D/3D domain shift 和时间点描述 | `available`；在 biological sample/organoid/replicate map 冻结前，48 个 sublibraries 不得称为 48 个生物学重复，只能作 timepoint-level descriptive analysis |
 | Fiorenzano VM organoid (`GSE168323`) | hPSC；3D VM organoid；VM/mDA neurons 及前体 | scRNA-seq；D15/D30/D60/D90/D120 | 91,034 cells | organoid trajectory 和区域比较 | `available`；organoid 不与 2D product 直接排名 |
-| SphereDiff（陈跃军组，Cell Stem Cell 研究关联） | hPSC；3D sphere differentiation；mDA progenitors | scRNA-seq；论文原始序列位于受控项目 `HRA008865`；BRIDGE v1 对象为 D28 | v1 对象 9,547 cells；`count_ready` 对应关系尚未闭合 | 已发表研究关联的历史比较 | `analysis_ready_only`；关联 Zhang et al., Cell Stem Cell 2025；完成样本对应后再进入 `count_ready` 分析 |
-| MacroDiff（陈跃军组内部数据） | hPSC；内部两类 mDA differentiation protocol；mDA progenitors | scRNA-seq；Protocol A 为 D14/D21/D28，Protocol B 为 D28 | 六个 `count_ready` capture 共 78,542 个 cell-called barcodes；v1 下游对象 57,464 cells | 内部时间序列和跨 protocol 证据 | `restricted_internal`、`internal_unpublished`；capture 结构本身不证明 biological-replicate independence |
 | Tiklová pre-graft RC17 (`GSE118412`) | RC17 hESC；2D VM 分化；VM/mDA progenitors | Smart-seq2/scRNA-seq；D16 | 404 hESC-derived cells | 与长期 graft 显式关联的历史 sanity check | `available`；样本量小且平台较旧；同源 fetal VM 256 cells 作为 reference，不计入产品分母 |
-| Studer/MSK-DA01 protocol-linked D16 | D16 分化样本；已发表 MSK-DA01/Studer floor-plate 方案作为 protocol context | scRNA-seq；D16 | `count_ready` 矩阵 11,087 个 cell-called barcodes；v1 下游对象 9,046 cells | 已发表方案背景比较 | `restricted_source`；Piao et al., Cell Stem Cell 2021 支持产品与方案背景，但不确定该测序对象的论文数据归属 |
 
 ### 2.4 空间转录组与染色验证
 
 | 数据家族 | 数据类型 | 时间与解剖范围 | 当前规模/状态 | BRIDGE 用途 | 关键限制 |
 | --- | --- | --- | --- | --- | --- |
-| Chen hEB58 | Visium HD segmented tissue profiles | GW7；人胚中脑，section 2/9 | 225,107 + 186,054 = 411,161 profiles；18,085 probes；`available` | marker 空间特异性、解剖锚定和算法可行性 | 两张切片来自同一胚胎；方向和 ROI 待冻结 |
-| Chen 冠状/矢状空间数据 | 人胚中脑空间转录组 | 单时间点；冠状和矢状切面 | `pending`；数据等待返回 | donor/section-aware anatomical reference | 返回后需登记 assay、donor、section、ROI 和 QC |
-| Chen 人胚中脑 marker 染色 | IF/IHC | 具体 GW/PCW、切面和 ROI 待样本表冻结 | 实验进行中 | 验证 mDA、底板、区域边界和非目标 marker | 样本、抗体批次和成像条件冻结前不进入量化 |
 | Braun 2023 spatial | 论文公开空间数据 | PCW5-14 第一孕期全脑 | 论文级可用；本地 spatial 版本待冻结 | 全脑解剖和区域 context | 不以论文图像代替可运行 snapshot |
 | Zeng 2023 PCW4 spatial | 10x spatial | PCW4；全胚/全头/早期脑 | 公开数据；待独立版本与 ROI 审计 | early anatomy context | 不与体外产品直接比较 |
 
@@ -255,7 +244,7 @@ graft 的分析单位为 `animal/graft x post-transplant timepoint`。只有在�
 | Jerber population-scale DA | Jerber et al., *Nature Genetics* (2021) | [10.1038/s41588-021-00801-6](https://doi.org/10.1038/s41588-021-00801-6) |
 | BrainSTEM Toh / `GSE281535` | Toh et al., *Science Advances* (2025) | [10.1126/sciadv.adu7944](https://doi.org/10.1126/sciadv.adu7944) |
 | Fiorenzano / `GSE168323` | Fiorenzano et al., *Nature Communications* (2021) | [10.1038/s41467-021-27464-5](https://doi.org/10.1038/s41467-021-27464-5) |
-| SphereDiff / Chen 组 Cell Stem Cell 研究 | Zhang et al., *Cell Stem Cell* (2025) | [10.1016/j.stem.2025.10.001](https://doi.org/10.1016/j.stem.2025.10.001) |
+| SphereDiff / `HRA008865` | Zhang et al., *Cell Stem Cell* (2025) | [10.1016/j.stem.2025.10.001](https://doi.org/10.1016/j.stem.2025.10.001) |
 | MSK-DA01 product/protocol context | Piao et al., *Cell Stem Cell* (2021) | [10.1016/j.stem.2021.01.004](https://doi.org/10.1016/j.stem.2021.01.004) |
 | LMX1A/BFP + MPP+ / `GSE249360` | Cardo et al., *Cells* (2023) | [10.3390/cells12242860](https://doi.org/10.3390/cells12242860) |
 | Opioid organoid / `GSE260711` | Kim et al., *Advanced Science* (2024) | [10.1002/advs.202400847](https://doi.org/10.1002/advs.202400847) |
@@ -533,7 +522,7 @@ BRIDGE 以 Web 作为主要交互界面。LLM 是主动的、证据驱动的研�
 > 一个授权保存案例上完成五域结果、引用解释、版本化报告与名称更正的工程走查。
 > 湿实验研究者独立走查、内部 comparator 推荐与确认、合格报告和导出仍是待验收目标。
 > 精确现状见[验证记录](validation/README.md)，未完成科学工作见
-> [Product Evidence Validation](../plans/product-evidence-validation.md)。
+> [细胞状态验证范围](validation/cell_state_development_20260911.md#remaining-scope)。
 
 ### 6.1 Agent 总体工作流
 
@@ -620,7 +609,7 @@ role candidates 及其后果。用户核对不会提升候选科学等级。P0-0
 
 研究工作区直接包含会话与共享原始资料，不在研究和会话之间强制设置实验或批次目录。
 用户可以用会话讨论问题、比较方案或开展评估；会话本身不是一个实际批次、文件或
-独立生物学重复。具体组织与界面见[研究工作区](research-workspace.md)。
+独立生物学重复。具体组织与界面见[研究工作区](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/docs/research-workspace.md)。
 
 单产品评估仍以已核对的实际批次 / preparation 为中心。同批次的多个文件或采样
 时间点保留各自采样语境，不直接合并。共享资料只是提供可选原件；每个会话分别
@@ -746,7 +735,7 @@ domain_score=null。
 正式图形消费 typed、checksummed visualization data artifact；Web 与静态导出
 使用同一数据。当前 registry 的 46 个组件（39 typed_candidate、7
 legacy_untyped）是审计记录，不是证据得分或完整交互验收。完整数据绑定和图族
-验收见[Visualization Data Contract](../plans/visualization-data-contract.md)及其
+验收见[Visualization Data Contract](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/visualization-data-contract.md)及其
 [验证记录](validation/visualization_data_contract_20260828.md)。
 
 #### 出版、无障碍与实现顺序

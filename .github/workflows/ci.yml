@@ -9,16 +9,18 @@ on:
 permissions:
   contents: read
 
+env:
+  ANNOY_PORTABLE_ARGS: "-D_CRT_SECURE_NO_WARNINGS,-fpermissive,-O3,-ffast-math,-fno-associative-math,-DANNOYLIB_MULTITHREADED_BUILD,-std=c++14"
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  repository-gates:
-    name: repository-gates
+  checks:
+    name: static and web checks
     runs-on: ubuntu-latest
-    # The full serial backend suite takes about 50 minutes; keep time for all gates.
-    timeout-minutes: 90
+    timeout-minutes: 30
 
     steps:
       - name: Check out repository
@@ -55,6 +57,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
+          # annoy compiles for the build machine's CPU by default, and the cached
+          # wheel then crashes on other runners.
+          ANNOY_COMPILER_ARGS="$ANNOY_PORTABLE_ARGS" \
+            python -m pip install --no-cache-dir "annoy==1.17.3"
           python -m pip install ".[qc,test,freeze,evidence,target-regional,developmental,process,web]"
 
       - name: Build and install wheel
@@ -67,9 +73,6 @@ jobs:
         run: |
           python -S scripts/check_repository.py --static
           python scripts/export_schemas.py --check
-
-      - name: Run tests
-        run: python -m pytest -q --durations=20
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -121,3 +124,93 @@ jobs:
           else
             git diff --check "$BEFORE_SHA...HEAD"
           fi
+
+  backend:
+    name: backend tests ${{ matrix.shard }}/8
+    runs-on: ubuntu-latest
+    # Serially the suite takes over 90 minutes; every test runs in exactly one shard.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install PDF text reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+          pdftotext -v
+
+      - name: Install exact visualization font
+        env:
+          FONT_SHA256: 990c807e79c25662a5a9ecf7f971baeb2bf2eab9a559e5ecf15cdfdb8561d21f
+          FONT_URL: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+        run: |
+          FONT_DIR="$(python -c 'import sys; print(sys.prefix)')/fonts"
+          FONT_PATH="$FONT_DIR/NotoSansCJKsc-VF.ttf"
+          mkdir -p "$FONT_DIR"
+          curl --fail --location --retry 3 --silent --show-error \
+            "$FONT_URL" --output "$FONT_PATH"
+          echo "$FONT_SHA256  $FONT_PATH" | sha256sum --check --strict
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build
+          # annoy compiles for the build machine's CPU by default, and the cached
+          # wheel then crashes on other runners.
+          ANNOY_COMPILER_ARGS="$ANNOY_PORTABLE_ARGS" \
+            python -m pip install --no-cache-dir "annoy==1.17.3"
+          python -m pip install ".[qc,test,freeze,evidence,target-regional,developmental,process,web]"
+
+      - name: Build and install wheel
+        run: |
+          python -m build
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python -m pip check
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # The startup tests serve frontend/dist.
+      - name: Build Web preview
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run tests
+        run: python -m pytest -q --durations=20 --shard ${{ matrix.shard }}/8
+
+  # The required check on main: passes only when every job above passed.
+  repository-gates:
+    name: repository-gates
+    runs-on: ubuntu-latest
+    needs: [checks, backend]
+    if: always()
+    timeout-minutes: 5
+
+    steps:
+      - name: Require every job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          [[ "$RESULTS" == "success success" ]]

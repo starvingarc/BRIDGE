@@ -4,7 +4,7 @@ import { adaptWorkbench, libraryId } from "../src/workbench/adapt";
 import type { ProtocolDTO, ProtocolVersionDTO, RunDTO, SampleDTO, WorkbenchDTO } from "../src/workbench/objects";
 import type { Research } from "../src/types";
 
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 const hex = (c: string) => c.repeat(32);
 const research = { id: hex("e"), name: "mDA 祖细胞优化", materials: [
   { id: hex("m"), name: "D16.h5ad", kind: "h5ad", size: 1, created_at: "", locations: ["X", "layers/counts"] },
@@ -344,9 +344,9 @@ describe("workbench address", () => {
     const view = render(<ResearchWorkbench {...props} location={{ view: "plan", focus: libraryId(hex("p")) }} />);
     expect(await screen.findByRole("button", { name: "记录实验" })).toBeInTheDocument();
     fireEvent.click(within(screen.getByRole("navigation", { name: "位置" })).getByRole("button", { name: "培养箱" }));
-    expect(onLocate).toHaveBeenLastCalledWith({ view: "wall", focus: libraryId(hex("p")) });
+    await waitFor(() => expect(onLocate).toHaveBeenLastCalledWith({ view: "wall", focus: libraryId(hex("p")) }));
     fireEvent.click(await screen.findByRole("button", { name: /^打开Protocol A/ }));
-    expect(onLocate).toHaveBeenLastCalledWith({ view: "plan", focus: libraryId(hex("p")) });
+    await waitFor(() => expect(onLocate).toHaveBeenLastCalledWith({ view: "plan", focus: libraryId(hex("p")) }));
     view.rerender(<ResearchWorkbench {...props} location={{ view: "wall", focus: null }} />);
     expect(await screen.findByRole("heading", { name: "培养箱" })).toBeInTheDocument();
   });

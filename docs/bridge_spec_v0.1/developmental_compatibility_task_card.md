@@ -71,9 +71,6 @@ ProductCase 与 P0-02 profile 保留 cell-state source MeasurementSpec；P0-04
 
 | 资产 | 主要内容 | 本模块用途 | 关键限制 |
 | --- | --- | --- | --- |
-| Chen vMB scRNA reference | GW7/8/9/12/16/20；61,455 cells | 早中期状态轴 | 与 snRNA reference 的胎龄不重叠完整 |
-| Chen vMB snRNA reference | GW14/16/18/20/24/25；87,467 nuclei | 中晚期状态轴 | assay 与胎龄耦合 |
-| Chen neurogenesis derived set | GW7-GW25；83,017 profiles | 状态、阶段和历史轨迹候选 | 派生对象，不作独立证据重复计数 |
 | La Manno VM reference | PCW6-11；1,977 cells | 独立来源敏感性 | 规模小、平台较旧 |
 | 体外 mDA 时间序列 | D0-D120 的多研究 2D/3D 数据 | 真实时间趋势和过程比较 | 方案、cell line、平台及重复结构不同 |
 | SISBAR lineage assets | 三个相邻阶段的独立 split-barcoding 实验 | 轨迹方法校准 | 不能拼成一条连续克隆轨迹 |
@@ -146,7 +143,7 @@ reference label 的角色/顺序、program card、采样点顺序和方法。当
 
 DPT/PAGA、Palantir、Slingshot、VIA、CellRank、moscot/WOT、tradeSeq、CellAlign、TrAGEDy 和 scVelo 纳入方法目录，但初始状态为 `benchmark`、`conditional` 或 `shadow`。它们可用于方向、分支、动态程序或跨时间耦合的校验，不默认进入正式 Developmental Compatibility 指标。
 
-现有 DPT、Palantir 和 CellRank 产物登记为 `historical_candidate`。由于 scRNA/snRNA 与胎龄耦合，并且 root/terminal state 含人工设定，必须重新按冻结合同验证。
+现有 DPT、Palantir 和 CellRank 产物登记为 `historical_candidate`。必须按冻结合同重新验证，核对模态与胎龄混杂及 root/terminal state 的设定。
 
 ### 5.5 SISBAR 校准轨
 

@@ -19,6 +19,9 @@ CELL_STATE_EVIDENCE_MATRIX_SCHEMA_REF = (
 CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF = (
     "bridge://schemas/cell-state-evidence-matrix-data/v0.2"
 )
+CELL_STATE_EVIDENCE_MATRIX_V3_SCHEMA_REF = (
+    "bridge://schemas/cell-state-evidence-matrix-data/v0.3"
+)
 HIERARCHICAL_CELL_STATE_VISUALIZATION_SCHEMA_REF = (
     "bridge://schemas/hierarchical-cell-state-visualization-data/v0.1"
 )
@@ -33,14 +36,17 @@ P002_COMPONENT_BINDINGS = (
     (
         HIERARCHICAL_COMPOSITION_COMPONENT_REF,
         "hierarchical-composition",
-        HIERARCHICAL_CELL_STATE_VISUALIZATION_SCHEMA_REF,
+        {HIERARCHICAL_CELL_STATE_VISUALIZATION_SCHEMA_REF: "0.1.0"},
         "records",
         "hierarchical-visualization",
     ),
     (
         SOURCE_STATE_EVIDENCE_COMPONENT_REF,
         "source-state-evidence",
-        CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF,
+        {
+            CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF: "0.2.0",
+            CELL_STATE_EVIDENCE_MATRIX_V3_SCHEMA_REF: "0.3.0",
+        },
         "records",
         "source-state-evidence",
     ),
@@ -167,13 +173,13 @@ class CellStateEvidenceSource(FrozenModel):
         return self
 
 
-class CellStateEvidenceRow(FrozenModel):
+class CellStateEvidenceRowV3(FrozenModel):
     state_id: str = Field(pattern=r"^L[12]:[A-Za-z0-9_]+$")
     display_name: str = Field(min_length=1)
     level: Literal["L1", "L2"]
     row_group: str = Field(min_length=1)
     order: int = Field(ge=0)
-    primary_n_observations: int = Field(ge=0)
+    primary_n_observations: int | None = Field(ge=0)
     review_state: str = Field(min_length=1)
     evidence_ids: list[str] = Field(min_length=1)
     review_notes: list[str] = Field(default_factory=list)
@@ -192,6 +198,10 @@ class CellStateEvidenceRow(FrozenModel):
         if not self.state_id.startswith(f"{self.level}:"):
             raise ValueError("state ID prefix must match its declared level")
         return self
+
+
+class CellStateEvidenceRow(CellStateEvidenceRowV3):
+    primary_n_observations: int = Field(ge=0)
 
 
 class CellStateEvidenceStatistic(FrozenModel):
@@ -507,7 +517,7 @@ class CellStateEvidenceMatrixData(FrozenModel):
             source = source_by_id[record.source_id]
             state = state_by_id[record.state_id]
             if (
-                state.primary_n_observations > 0
+                state.primary_n_observations is not None
                 and primary.n_observations is not None
                 and state.primary_n_observations > primary.n_observations
             ):
@@ -518,11 +528,12 @@ class CellStateEvidenceMatrixData(FrozenModel):
                 if record.evidence_role is not EvidenceRole.PRIMARY_ANNOTATION:
                     raise ValueError("primary-source records require the primary role")
                 if (
-                    state.primary_n_observations > 0
+                    state.primary_n_observations is not None
+                    and state.primary_n_observations > 0
                     and record.assessment_state
                     is not MatrixAssessmentState.SOURCE_ANCHORED
                 ) or (
-                    state.primary_n_observations == 0
+                    state.primary_n_observations in (None, 0)
                     and record.assessment_state is MatrixAssessmentState.SOURCE_ANCHORED
                 ):
                     raise ValueError(
@@ -620,6 +631,14 @@ class CellStateEvidenceMatrixDataV2(CellStateEvidenceMatrixData):
         if self.producer_run_ref != f"run:run-{digest}":
             raise ValueError("matrix profile and producer run must share a digest")
         return self
+
+
+class CellStateEvidenceMatrixDataV3(CellStateEvidenceMatrixDataV2):
+    object_version: Literal["0.3.0"] = "0.3.0"
+    schema_ref: Literal["bridge://schemas/cell-state-evidence-matrix-data/v0.3"] = (
+        CELL_STATE_EVIDENCE_MATRIX_V3_SCHEMA_REF
+    )
+    states: list[CellStateEvidenceRowV3] = Field(min_length=1)
 
 
 class HierarchicalCellStateVisualizationRecord(FrozenModel):
@@ -985,14 +1004,15 @@ class P002VisualizationArtifactSet(FrozenModel):
         for item, (
             component_ref,
             slug,
-            schema_ref,
+            schema_versions,
             records_path,
             artifact_slug,
         ) in zip(self.visualizations, P002_COMPONENT_BINDINGS, strict=True):
             if (
                 item.component_ref != component_ref
                 or item.visualization_id != _visualization_id(digest, slug)
-                or item.data_binding.schema_ref != schema_ref
+                or schema_versions.get(item.data_binding.schema_ref)
+                != item.data_binding.object_version
                 or item.data_binding.records_path != records_path
                 or item.accessibility.table_artifact_id
                 != _artifact_id(digest, f"{artifact_slug}-table")
@@ -1050,6 +1070,7 @@ class P002VisualizationArtifactSet(FrozenModel):
 PUBLIC_SCHEMA_MODELS = {
     CELL_STATE_EVIDENCE_MATRIX_SCHEMA_REF: CellStateEvidenceMatrixData,
     CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF: CellStateEvidenceMatrixDataV2,
+    CELL_STATE_EVIDENCE_MATRIX_V3_SCHEMA_REF: CellStateEvidenceMatrixDataV3,
     HIERARCHICAL_CELL_STATE_VISUALIZATION_SCHEMA_REF: (
         HierarchicalCellStateVisualizationDataV1
     ),

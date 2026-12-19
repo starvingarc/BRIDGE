@@ -422,8 +422,8 @@
   "product_scope": "PD hPSC-mDA first instance",
   "status": "freeze_required",
   "unresolved_conflicts": [
-    "L2 contains 25 historical Radial_Glia-to-Pericyte records pending biological review.",
-    "Historical broad and refined labels disagree for 328 RG/Nb-derived profiles."
+    "Radial_Glia-to-Pericyte assignments require biological review.",
+    "Review disagreements between broad and refined RG/Nb labels."
   ],
   "version": "0.1.0",
   "vocabulary_id": "BRIDGE-PD-vMB-ANNOTATION-v0.1-draft"

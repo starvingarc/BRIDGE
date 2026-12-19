@@ -22,15 +22,14 @@ from bridge.tool_packages.p0_02_cell_state.visualization import (
     write_source_state_evidence_table,
 )
 from bridge.tool_packages.p0_02_cell_state.visualization_data import (
-    CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF,
     HIERARCHICAL_CELL_STATE_VISUALIZATION_SCHEMA_REF,
     HIERARCHICAL_COMPOSITION_COMPONENT_REF,
     P002VisualizationArtifactSet,
     SOURCE_STATE_EVIDENCE_COMPONENT_REF,
     CellStateEvidenceChannelRecord,
     CellStateEvidenceMatrixDataV2,
+    CellStateEvidenceMatrixDataV3,
     CellStateEvidenceMatrixRecordV2,
-    CellStateEvidenceRow,
     CellStateEvidenceSource,
     CellStateEvidenceStatistic,
     EvidenceChannel,
@@ -195,20 +194,14 @@ def build_source_state_evidence_matrix(
                 f"source lineage asset is not registered: {source.lineage_asset_id}"
             )
 
-    level_totals = {
-        level: sum(
-            int(card["n_observations"])
-            for card in cards.values()
-            if card["level"] == level
-        )
-        for level in ("L1", "L2")
-    }
+    l1_counts = [card["n_observations"] for card in cards.values() if card["level"] == "L1"]
+    l1_total = None if None in l1_counts else sum(l1_counts)
     primary_config = next(
         source
         for source in registry.sources
         if source.source_id == registry.primary_source_id
     )
-    if primary_config.n_observations != level_totals["L1"]:
+    if primary_config.n_observations != l1_total:
         raise ValueError("primary source count must equal the L1 review denominator")
 
     sources = [
@@ -251,7 +244,12 @@ def build_source_state_evidence_matrix(
         {evidence_id for record in records for evidence_id in record.evidence_ids}
     )
     digest = run_id.removeprefix("run-")
-    profile = CellStateEvidenceMatrixDataV2(
+    matrix_type = (
+        CellStateEvidenceMatrixDataV3
+        if any(card["n_observations"] is None for card in cards.values())
+        else CellStateEvidenceMatrixDataV2
+    )
+    profile = matrix_type(
         profile_id=f"cell-state-evidence-matrix:{digest}",
         producer_run_ref=f"run:{run_id}",
         primary_source_id=registry.primary_source_id,
@@ -278,9 +276,8 @@ def build_source_state_evidence_matrix(
             "definition-source entries; query-specific support is not represented."
         ),
         long_description=(
-            "Sixteen of 18 broad labels and all seven registered regional labels "
-            "occur in the current label-count source; occurrence is not validated "
-            "identity. Combined and spatial state mappings remain unrecorded. "
+            "Primary label counts may be undisclosed. "
+            "Combined and spatial state mappings remain unrecorded. "
             "La Manno state mapping is unavailable in this registry view and its "
             "runtime role is not represented. Birtele held-out assessment is unrun."
         ),
@@ -829,7 +826,7 @@ def _state_row(
     card: dict[str, object],
     order: int,
     review_anchor: str,
-) -> CellStateEvidenceRow:
+) -> dict[str, object]:
     state_id = str(card["state_id"])
     parent_ids = [str(item) for item in card.get("parent_state_ids", [])]
     if str(card["level"]) == "L2":
@@ -858,13 +855,13 @@ def _state_row(
     confusion = [str(item) for item in card.get("confusion_states", [])]
     if confusion:
         notes.append("Potentially confused with: " + ", ".join(confusion))
-    return CellStateEvidenceRow(
+    return dict(
         state_id=state_id,
         display_name=_state_display_name(state_id, str(card["display_name"])),
         level=str(card["level"]),
         row_group=row_group,
         order=order,
-        primary_n_observations=int(card["n_observations"]),
+        primary_n_observations=card["n_observations"],
         review_state=str(card.get("review_status", "pending")),
         evidence_ids=[review_anchor],
         review_notes=notes,
@@ -933,7 +930,7 @@ def _primary_record(
     source: _SourceConfig,
     anchors: dict[str, str],
 ) -> CellStateEvidenceMatrixRecordV2:
-    count = int(card["n_observations"])
+    count = card["n_observations"]
     review_anchor = anchors["biological_review"]
     marker_anchor = anchors["marker_programs"]
     lineage_anchor = anchors["external_source_lineage"]
@@ -943,7 +940,15 @@ def _primary_record(
         else MatrixAssessmentState.NOT_ASSESSED
     )
     annotation_evidence = EvidenceState.MEASURED if count else EvidenceState.UNAVAILABLE
-    annotation_reason = [] if count else ["no_primary_observations"]
+    if count is None:
+        annotation_reason = ["primary_count_not_disclosed"]
+        annotation_summary = "Primary observation count is not disclosed."
+    elif count == 0:
+        annotation_reason = ["no_primary_observations"]
+        annotation_summary = "No observations carry this label in the primary reference."
+    else:
+        annotation_reason = []
+        annotation_summary = f"{count:,} observations carry this label in the primary reference."
     marker_evidence = EvidenceState.UNKNOWN if marker_card else EvidenceState.MISSING
     marker_reason = (
         "marker_program_review_pending"
@@ -955,11 +960,7 @@ def _primary_record(
             EvidenceChannel.ANNOTATION_OBSERVATION,
             annotation_state,
             annotation_evidence,
-            (
-                f"{count:,} observations carry this label in the primary reference."
-                if count
-                else "No observations carry this label in the primary reference."
-            ),
+            annotation_summary,
             [review_anchor],
             annotation_reason,
         ),
@@ -991,9 +992,9 @@ def _primary_record(
             MatrixAssessmentState.NOT_ASSESSED,
             EvidenceRole.PRIMARY_ANNOTATION,
             EvidenceState.UNAVAILABLE,
-            "The current primary annotation contains no observations with this label.",
+            annotation_summary,
             channels,
-            ["no_primary_observations"],
+            annotation_reason,
         )
     return _record(
         card,
@@ -1260,7 +1261,7 @@ def _source_visualization(
     return _visualization(
         component_ref=SOURCE_STATE_EVIDENCE_COMPONENT_REF,
         visualization_slug="source-state-evidence",
-        data_schema_ref=CELL_STATE_EVIDENCE_MATRIX_V2_SCHEMA_REF,
+        data_schema_ref=profile.schema_ref,
         profile=profile,
         records=profile.records,
         data_artifact=data_artifact,

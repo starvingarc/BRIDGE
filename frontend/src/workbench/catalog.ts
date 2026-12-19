@@ -1,5 +1,5 @@
 /** Read-only access to the reviewed small-molecule reference library shipped in examples/protocol-visualization. */
-import data from "../../../examples/protocol-visualization/molecules/data/catalog.json";
+import data from "../../../src/bridge/resources/molecules.json";
 import type { Pathway } from "./types";
 
 export type Evidence = { source_id: string; reported_concentration: string; reported_window: string; locator: string; flag: string };

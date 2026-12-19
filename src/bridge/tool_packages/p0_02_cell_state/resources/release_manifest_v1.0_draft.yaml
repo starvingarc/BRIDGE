@@ -9,7 +9,32 @@ benchmark_spec_ref: CELLSTATE-BENCHMARK-scRNA-pilot-v0.2
 biological_review_ref: BIOREVIEW-PD-vMB-v1.0-draft
 freeze_gate_ref: FREEZE-GATE-CELLSTATE-scRNA-v1.0-draft
 locked_test_state: not_run
-per_state_release: from_review_draft
+per_state_release:
+  "L1:Astrocyte": shadow
+  "L1:Endothelial_Cell": shadow
+  "L1:Fibroblast": shadow
+  "L1:Glioblast": shadow
+  "L1:Immune_Cell": shadow
+  "L1:Neuroblast": shadow
+  "L1:Neuron_ChAT": unavailable
+  "L1:Neuron_DA": shadow
+  "L1:Neuron_GABA": shadow
+  "L1:Neuron_Glut": shadow
+  "L1:Neuron_Glut_GABA": unavailable
+  "L1:Neuron_OMTN": shadow
+  "L1:Neuron_Sero": shadow
+  "L1:Oligo": shadow
+  "L1:OPC": shadow
+  "L1:Pericyte": shadow
+  "L1:Radial_Glia": shadow
+  "L1:Smooth_Muscle": shadow
+  "L2:RG_mFP": shadow
+  "L2:RG_mBMP": shadow
+  "L2:RG_mBIP": shadow
+  "L2:Nb_mFP": shadow
+  "L2:Nb_mBMP": shadow
+  "L2:Nb_mBIP": shadow
+  "L2:Nb_mAP": shadow
 selected_methods: {}
 biological_review_sha256: null
 freeze_gate_sha256: null

@@ -107,7 +107,7 @@ P0-02 是共同基础，不能代替这五域。以下别名在相应工具的 M
 七族有执行记录不等于全部方法都有可用数值、完整 Web 联合验收或产品适用性已验证；
 按方法不适用的结果仍保留 null。UCell、AUCell、CNV 等目录候选也不能写成已执行。
 后续通路富集是独立待办，不将现有程序评分冒充 GSEA；范围见
-[能力 TODO](../plans/step7-evidence-coordinator.md#capability-todo)。
+[能力 TODO](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md#capability-todo)。
 
 ## 其他工具实际做什么
 
@@ -190,7 +190,7 @@ method bundle → 测量文件 → 图中的记录/来源关系 → 同版本报
 其中描述性上下文不能冒充已确认的发育窗口或目标／非目标角色评估；方法明细也
 不能仅因存在于附件中就视为已入图。已保存输出的入图证据见
 [技术视图验证](validation/technical_view_evidence.md)与[程序验证](validation/candidate_programs.md)；
-当前组合 Web 流程的最终验收仍见[主线计划](../plans/step7-evidence-coordinator.md)。
+当前组合 Web 流程的最终验收仍见[主线计划](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md)。
 私有样本回执、路径和截图不进入仓库。
 
 ## 工具合同与验证入口

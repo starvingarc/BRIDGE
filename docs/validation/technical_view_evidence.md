@@ -64,4 +64,4 @@ P005 describes whole-view label accounting, not a qualified target/non-target
 fraction. The shared RNA family and parent-only review limits remain explicit.
 Tests are in `tests/test_saved_native_context.py`; exact private receipts remain
 outside Git. Combined Web continuation is still part of the
-[mainline acceptance](../../plans/step7-evidence-coordinator.md).
+[mainline acceptance](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md).

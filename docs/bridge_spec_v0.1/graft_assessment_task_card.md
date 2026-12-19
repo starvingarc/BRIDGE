@@ -79,15 +79,15 @@ linkage。两种 provided 结果都保持 `candidate/shadow`、
 
 ## 3. 两级 Reference 合同
 
-### 3.1 一级：GW14-25 snRNA broad/neurogenesis reference
+### 3.1 一级：snRNA broad/neurogenesis reference
 
-一级候选 reference 覆盖中孕期 broad/neurogenesis 状态，并保留 DA、相邻
+一级候选 reference 覆盖 broad/neurogenesis 状态，并保留 DA、相邻
 神经元谱系和 off-axis 状态。精确 profile 数量、内部派生对象 ID 与 crosswalk
 保留在私有 checksum-bound reference manifest 中，不写入公开任务卡。
 该 reference 用于上传 graft-derived profile 的 broad composition、DA broad identity 和
 neuronal lineage context；同一 source family 的派生视图不能重复计数。
 
-### 3.2 二级：GW14-20 fine mDA reference
+### 3.2 二级：fine mDA reference
 
 二级候选 reference 提供 fine mDA 分组与 subtype。精确规模、barcode 映射、
 未映射条目和 broad-label 冲突数量仅保留在私有验证 manifest。
@@ -136,11 +136,11 @@ flowchart LR
     A["Graft 是否提供"] -->|否| B["not_provided；移植前评估不受影响"]
     A -->|是| C["GraftCase 与 metadata 审计"]
     C --> D["graft-specific QC 与 species evidence"]
-    D --> E["GW14-25 broad/neurogenesis mapping"]
+    D --> E["broad/neurogenesis mapping"]
     E --> F["Uploaded-profile soft composition"]
     E --> G{"DA subset 与 fine reference 是否合格"}
     G -->|否| H["fine subtype unavailable/shadow"]
-    G -->|是| I["GW14-20 fine mDA support"]
+    G -->|是| I["fine mDA support"]
     F --> J["maturation programs 与方法敏感性"]
     H --> J
     I --> J
@@ -185,7 +185,7 @@ Cell-State 模块在 graft 场景下仍是方法评测与证据整合框架，�
 
 ### 6.4 mDA Maturation 与 Subtype
 
-- 先使用 GW14-25 snRNA reference 输出 broad DA 与 neurogenesis state support，再在 DA 子集上调用通过验证的 fine mDA mapping。
+- 先使用 snRNA reference 输出 broad DA 与 neurogenesis state support，再在 DA 子集上调用通过验证的 fine mDA mapping。
 - 保存完整 `reference_support_distribution`，不只输出单个标签。
 - aggregation-matched sample-profile correlation、marker/program evidence 与一个监督或映射通道构成互补证据；同一模型的多个输出不算独立证据。
 - dopamine synthesis/handling、axon、synapse、electrophysiology-related、mitochondrial/oxidative 和 maturation programs 分开记录 measured expression 与 inferred activity。
@@ -226,7 +226,7 @@ Cell-State 模块在 graft 场景下仍是方法评测与证据整合框架，�
 | `species_qc` | species method、human/host/ambiguous evidence 与适用性 |
 | `denominators` | all/eligible human graft profiles 及 sensitivity views |
 | `composition_profile` | 各状态 count、soft/hard fraction、区间和 LOD |
-| `fetal_reference_support` | GW14-25 broad/neurogenesis 支持分布 |
+| `fetal_reference_support` | broad/neurogenesis 支持分布 |
 | `mda_subtype_support` | fine mDA 支持、prediction set、分歧和状态 |
 | `maturation_programs` | measured/inferred program evidence 与基因覆盖 |
 | `unknown_ood` | unknown 原因、OOD 与 reference gap |

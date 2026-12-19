@@ -9,7 +9,7 @@ does not fabricate reviewer identities, mark historical pending records approved
 or remove checksum, source-isolation, independent-validation or per-state release
 requirements. Legacy signed contracts remain readable with their original rules.
 The implementation and validation of the replacement are tracked in the
-[mainline plan](../plans/step7-evidence-coordinator.md).
+[mainline plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md).
 
 The first VM/mDA product scope includes lineage-supported progenitors and early
 neuroblasts. Identity, product role and developmental compatibility are separate
@@ -445,9 +445,8 @@ and scientific qualification gates remain independent.
 ## 2026-10-12 — Adopt the BRIDGE product direction
 
 The product owner approved the direction recorded in the
-[BRIDGE product design](../plans/bridge-product-design.md). BRIDGE is the
-application section of the ventral-midbrain atlas paper and is first an internal
-laboratory tool. Research workspaces stay user-defined containers whose typed
+[BRIDGE product design](../plans/bridge-product-design.md).
+Research workspaces stay user-defined containers whose typed
 objects (protocols, samples, datasets, assessments, comparisons, plans) drive a
 culture-wall home, a 3D developmental tree built from the atlas and a protocol
 score that links reagent windows to the differentiation chain.
@@ -484,8 +483,7 @@ Frontend and backend write scopes are recorded in that contract.
 
 ## 2026-10-13 — Map fast first and fix the chain-v1 demo rules
 
-The query encoder behind the current developmental tree cannot be recovered, so
-standard mapping starts with a fast v0 (Scanpy ingest, nearest reference neighbours,
+Standard mapping starts with a fast v0 (Scanpy ingest, nearest reference neighbours,
 tree position taken from those neighbours) labelled with its method and reference
 versions, while a projectable reference model is retrained to replace it. Pre-graft
 samples use the scRNA reference only; post-graft samples use the snRNA reference.

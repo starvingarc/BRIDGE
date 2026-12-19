@@ -3,7 +3,7 @@
 This is an engineering validation surface for the internal `linked_cell_context`
 version 1.0 display. It does not qualify annotations, crosswalk relations,
 registration, or product conclusions. Human biological review, scientific qualification and deployment
-remain separate gates in the [active plan](../../plans/product-spatial-link.md).
+remain separate gates.
 
 ## Source and access boundary
 

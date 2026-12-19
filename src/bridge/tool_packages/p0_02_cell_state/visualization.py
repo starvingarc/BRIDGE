@@ -279,8 +279,7 @@ def render_source_state_evidence_matrix(
             0.035,
             0.921,
             (
-                "Only the current annotation source contains state-level records; "
-                "no independent state assessment has yet been run."
+                "No independent state assessment has yet been run. A dash indicates an unavailable count."
                 if not independent
                 else "Independent state-level assessments are shown where available."
             ),

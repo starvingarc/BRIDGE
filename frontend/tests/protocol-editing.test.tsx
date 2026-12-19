@@ -4,7 +4,7 @@ import { COMPOUND_DRAG } from "../src/workbench/MoleculeLibrary";
 import type { ProtocolDTO, ProtocolVersionDTO } from "../src/workbench/objects";
 import type { Research } from "../src/types";
 
-const principal = { id: "u1", username: "wyx", role: "user" as const, must_change_password: false };
+const principal = { id: "u1", username: "researcher", role: "user" as const, must_change_password: false };
 const research = { id: "r".repeat(32), name: "研究", materials: [] } as unknown as Research;
 const hex = (c: string) => c.repeat(32);
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

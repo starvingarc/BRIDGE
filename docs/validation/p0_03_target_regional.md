@@ -177,4 +177,4 @@ and display role sources and unresolved reasons separately from candidate labels
 These observations do not qualify a real target role, developmental stage,
 regional fidelity, product purity or clinical property. The reviewed fine-state
 identity/stage/role definitions remain the scientific dependency in the
-[active plan](../../plans/step7-evidence-coordinator.md#capability-todo).
+[active plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md#capability-todo).

@@ -27,7 +27,7 @@ python -m bridge.toolkit.cli knowledge validate
 `--test` 在独立 acceptance 端口和存储启动，`status`／`stop` 管理同一实例；
 源码入口 `./start.sh` 和 `python -m bridge.web` 使用相同检查。配置和上传文件放在仓库外。本地与[内网多用户测试](web-preview.md#internal-multi-user-testing)统一使用账号密码登录；每个环境首次启动前初始化自己的管理员与存储，不应直接开放公网。
 
-仓库提供[协作测试数据及合成 reference](../examples/demo/README.md)，可直接上传产品 H5AD，并通过现有资源配置切换到配套参考；另有[接口请求示例](../examples/README.md)。该数据包不依赖学校内网，尚不代表完整五域或 Web 端到端验收通过。其他方法的资源与输入仍需按合同配置，不能伪造结果。公开数据转换与完整资源就绪检查仍是[路线图阶段 2](ROADMAP.md)的工作。模型服务地址、模型名和密钥均由协作者自行配置，不复制服务器的运行配置。
+仓库提供[协作测试数据及合成 reference](../examples/demo/README.md)，可直接上传产品 H5AD，并通过现有资源配置切换到配套参考；另有[接口请求示例](../examples/README.md)。该数据包不依赖学校内网，尚不代表完整五域或 Web 端到端验收通过。其他方法的资源与输入仍需按合同配置，不能伪造结果。公开数据转换与完整资源就绪检查仍是[路线图阶段 2](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/docs/ROADMAP.md)的工作。模型服务地址、模型名和密钥均由协作者自行配置，不复制服务器的运行配置。
 
 前端开发与测试见 [frontend](../frontend/README.md)。内部参考和已有私有会话不是普通开发的前置条件，但缺少它们会使相应科学分析不可运行。
 

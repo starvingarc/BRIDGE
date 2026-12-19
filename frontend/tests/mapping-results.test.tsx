@@ -108,7 +108,7 @@ describe("opening a mapped sample", () => {
       if (path === "/api/workbench/devtree") return tree ? json(tree) : json({ detail: "Not Found" }, 404);
       return json({ detail: "Not Found" }, 404);
     }));
-    render(<ResearchWorkbench principal={{ id: "u1", username: "wyx", role: "user", must_change_password: false }} research={research} onSessions={() => undefined} onHome={() => undefined} />);
+    render(<ResearchWorkbench principal={{ id: "u1", username: "researcher", role: "user", must_change_password: false }} research={research} onSessions={() => undefined} onHome={() => undefined} />);
   };
   const tree = (version: string) => ({ subtypes: ["Progenitor_root", "RG_mFP"], nodes: [[0, 0, 0], [0.2, 0.1, 0]], edges: [[1, 0]],
     cells: [[0.2, 0.1, 0, 1, 8, 0.4, 1]], source: "test tree", version });

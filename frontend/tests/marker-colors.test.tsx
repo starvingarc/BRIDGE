@@ -45,7 +45,7 @@ function mount(markerResponse: () => Response, workbench: WorkbenchDTO = dto) {
     if (path.endsWith("/marker-expression")) return markerResponse();
     return json({ detail: "Not Found" }, 404);
   }));
-  render(<ResearchWorkbench principal={{ id: "u1", username: "wyx", role: "user", must_change_password: false }}
+  render(<ResearchWorkbench principal={{ id: "u1", username: "researcher", role: "user", must_change_password: false }}
     research={{ id: hex("e"), name: "研究", materials: [] } as unknown as Research} onSessions={() => undefined} onHome={() => undefined} />);
   return calls;
 }

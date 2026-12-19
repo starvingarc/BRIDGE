@@ -490,6 +490,11 @@ def uploaded_sample_material(client, rid, tmp_path):
     return response.json()["id"]
 
 
+def settled_fields(sample):
+    """Everything except what the background agent updates on its own."""
+    return {key: value for key, value in sample.items() if key not in {"workflow", "updated_at"}}
+
+
 def test_attach_sample_material_persists_without_false_mapping(client, tmp_path):
     rid = research(client)
     _, v = ready_protocol(client, rid)
@@ -544,7 +549,8 @@ def test_concurrent_sample_attachment_has_single_winner(client, tmp_path):
         responses = list(pool.map(lambda mid: client.patch(url, json={"expected_version": 1, "material_id": mid}), mids))
     assert sorted(r.status_code for r in responses) == [200, 409]
     winner = next(r.json() for r in responses if r.status_code == 200)
-    assert request(client, "GET", base(rid) + "/workbench")["samples"] == [winner]
+    [stored_sample] = request(client, "GET", base(rid) + "/workbench")["samples"]
+    assert settled_fields(stored_sample) == settled_fields(winner)
 
 
 def test_sample_attachment_hides_foreign_research(tmp_path):
@@ -568,7 +574,8 @@ def test_legacy_sample_status_is_derived_and_scope_is_not_ignored(client, tmp_pa
             {"expected_version": s["revision"], "material_id": mid, "scope": {"obs_column": "sample", "value": "A"}}, status=422)
     stored = json.loads((client.app.state.service.researches.directory(rid) / "objects.json").read_text())
     assert "status" not in stored["samples"][s["id"]]
-    assert request(client, "GET", base(rid) + "/workbench")["samples"] == [s]
+    [stored_sample] = request(client, "GET", base(rid) + "/workbench")["samples"]
+    assert settled_fields(stored_sample) == settled_fields(s)
 
 @pytest.mark.parametrize("start,end", [(None, 4), (0, None), (None, None)])
 def test_unknown_reagent_days_persist_but_block_confirmation_and_run(client, start, end):

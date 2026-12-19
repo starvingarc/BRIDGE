@@ -16,7 +16,7 @@ from .sessions import ID, now, read_file, uid, write_file
 
 OBJECT_STORE_BYTES = 4 * 1024 * 1024
 OBJECT_COUNT_LIMIT = 4096
-CATALOG_PATH = Path(__file__).resolve().parents[3] / "examples/protocol-visualization/molecules/data/catalog.json"
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "resources/molecules.json"
 COLLECTIONS = ("protocols", "versions", "runs", "samples", "assessments", "leads", "actions")
 PUBLIC = {
     "protocols": ("id", "research_id", "name", "origin", "citation"),

@@ -3,7 +3,7 @@
 本仓库发布经审核的 BRIDGE 源码、文档与示例，`main` 是公开集成主线。
 真实数据与内部验收在各自获准环境中进行；代码访问权限不代表数据访问权限。
 
-首次参与先读 [开发环境与启动](docs/DEVELOPMENT.md)、[PRD](docs/BRIDGE_PRD.md) 中相关功能及 [总体路线图](docs/ROADMAP.md)。使用 Coding Agent 时，要求它先读 [AGENTS](AGENTS.md)。
+首次参与先读 [开发环境与启动](docs/DEVELOPMENT.md)、[PRD](docs/BRIDGE_PRD.md) 中相关功能及 [总体路线图](plans/user-journey.md)。使用 Coding Agent 时，要求它先读 [AGENTS](AGENTS.md)。
 
 ## 提交与认领 Issue
 
@@ -37,14 +37,14 @@
 
 ## 计划与文档
 
-- Issue 保存任务状态，PR 保存变更与审查，`docs/` 保存稳定事实，`docs/ROADMAP.md` 保存总体阶段，`plans/user-journey.md` 保存工作台功能顺序（对应 milestone A–G、X 与 `roadmap` 标签）；不将同一待办复制到多份文件。新增工作台功能先在 `plans/user-journey.md` 加一行，再建 issue 挂到对应 milestone。
+- Issue 保存任务状态，PR 保存变更与审查，`docs/` 保存稳定事实，`plans/user-journey.md` 保存总体阶段与工作台功能顺序（对应 milestone A–G、X 与 `roadmap` 标签）；不将同一待办复制到多份文件。新增工作台功能先在 `plans/user-journey.md` 加一行，再建 issue 挂到对应 milestone。
 - 跨多个合同、分阶段验收，或涉及 Schema、隐私、评分、reference、locked/sealed 数据和发布风险时，才创建 `plans/<task-slug>.md`，从 `plans/README.md` 链接，并在 Issue 中引用。
 - 计划记录范围、接口、验收和关键决定；分支尚未完成的能力不能写成已交付。完成后将可复用事实和获准共享的证据归入稳定文档／验证记录，未完成项保持明确，移除施工日记并修复链接。
 - 工程验证、真实数据运行与科学资格分别记录。纯文档和工程任务无需“生物学发现”；科学任务必须说明数据角色、对照、证据缺口和结论边界。
 
 ## 发布与数据
 
-合并 `main` 仅代表集成。候选版本、资源锁定、内部科学验收、公开内容审核和托管服务部署遵守 [发布说明](docs/RELEASE.md) 与 [路线图](docs/ROADMAP.md)，不是一次 PR 合并的附带动作。
+合并 `main` 仅代表集成。候选版本、资源锁定、内部科学验收、公开内容审核和托管服务部署遵守 [发布说明](docs/RELEASE.md) 与 [路线图](plans/user-journey.md)，不是一次 PR 合并的附带动作。
 
 协作者自行配置 LLM 服务；资源和用户数据按 [数据说明](docs/DATA.md) 管理。当前账号服务面向本地及受控内网，不能直接作为公网服务。
 

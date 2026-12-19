@@ -116,6 +116,11 @@ not a complete figure validation.
 
 The versioned JSON contracts in `src/bridge/resources/schemas/` are the language-neutral interface for Agent implementations. Pydantic models in `src/bridge/toolkit/contracts.py` and package-owned model modules are the Python sources used to generate those schemas.
 
+Approved P0-02 state review cards require integer donor and observation counts.
+The source-state evidence matrix uses v0.3 when any state has an undisclosed
+`primary_n_observations` (`null`). Otherwise it uses v0.2, including for zero
+counts. Both v0.1 and v0.2 require an integer for every state.
+
 `measurement-spec/v0.3` describes a whole selected technical view, not a
 biological unit: `analysis_unit_kind=whole_view_technical_aggregate`,
 `independence_group_kind=null`, `biological_independence=unknown`,

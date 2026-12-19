@@ -5,15 +5,15 @@
   "status": "complete",
   "vocabulary_ref": "BRIDGE-PD-vMB-ANNOTATION-v0.1-draft",
   "legacy_review_ref": "BIOREVIEW-PD-vMB-v1.0-draft",
-  "legacy_review_sha256": "92bae70d1fd94e427412feb149f3b9fa3ada3824b267d4a7fcb443e0f74b0995",
+  "legacy_review_sha256": "50bfdc05b88e125d1922fdca9a742c68c7ebe806bf0f2f5c7e537861b372b54b",
   "scientific_qualification": "not_established",
   "marker_semantics": "support_and_competing_programs_not_gene_absence",
   "sources": [
     {
       "source_id": "BRIDGE-TEAM-ANNOTATION",
       "citation": "docs/validation/p0_02_cell_state_evidence.md",
-      "locator": "Retained annotation/count and conflict audit",
-      "evidence_scope": "Chen source labels, not independent identity truth",
+      "locator": "Cell-state evidence and review status",
+      "evidence_scope": "Source labels, not independent identity truth",
       "limitation": "Counts and historical assignments do not establish marker coexpression or biological replication."
     },
     {
@@ -21,7 +21,7 @@
       "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5055122/",
       "locator": "Figures 2–5; S2, S4, S6",
       "evidence_scope": "Human and mouse ventral-midbrain development",
-      "limitation": "Species and stage differences; no one-to-one mapping to Chen fine labels. Source-related sensitivity only."
+      "limitation": "Species and stage differences; no one-to-one mapping to fine labels. Source-related sensitivity only."
     },
     {
       "source_id": "KEE-2017",
@@ -63,14 +63,14 @@
       "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7556367/",
       "locator": "Figure 3B–C, J–L",
       "evidence_scope": "VTA glutamate/GABA single- and dual-transmitter populations",
-      "limitation": "Mouse VTA; dual-transmitter biology does not validate a zero-observation human reference class."
+      "limitation": "Mouse VTA; dual-transmitter biology does not validate a human reference class."
     },
     {
       "source_id": "SIM-2011",
       "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365580/",
       "locator": "Table 1",
       "evidence_scope": "Human fetal oligodendroglial progenitor markers",
-      "limitation": "Fetal cortical source, not independent validation of Chen VM labels."
+      "limitation": "Fetal cortical source, not independent validation of VM labels."
     }
   ],
   "product_scope": {
@@ -172,7 +172,6 @@
       "default_product_role": "known_off_target",
       "rationale": "Broad fibroblast-like identity is supported, without asserting a meningeal or perivascular subtype.",
       "limitations": [
-        "Only three annotated donors and 161 observations.",
         "Adult vascular evidence does not independently validate fetal-VM labels.",
         "Off-target is a conditional identity policy, not a measured product fraction or a clinical harm claim."
       ]
@@ -265,7 +264,7 @@
     {
       "state_id": "L1:Neuron_ChAT",
       "display_name": "Neuron_ChAT",
-      "definition": "Cholinergic vocabulary item without current scRNA reference observations.",
+      "definition": "Cholinergic vocabulary item.",
       "decision": "unavailable",
       "parent_state_id": null,
       "definition_support": "reference_unavailable",
@@ -276,9 +275,8 @@
         "LAMANNO-2016"
       ],
       "default_product_role": "role_unresolved",
-      "rationale": "Literature cannot supply the absent reference observations or resolve overlap with OMTN.",
+      "rationale": "Literature alone cannot resolve overlap with OMTN.",
       "limitations": [
-        "Zero annotated donors and observations.",
         "Retain the Neuron_Chat spelling alias without granting availability."
       ]
     },
@@ -373,7 +371,7 @@
     {
       "state_id": "L1:Neuron_Glut_GABA",
       "display_name": "Neuron_Glut_GABA",
-      "definition": "Unresolved mixed-transmitter vocabulary item without current scRNA observations.",
+      "definition": "Unresolved mixed-transmitter vocabulary item.",
       "decision": "unavailable",
       "parent_state_id": null,
       "definition_support": "reference_unavailable",
@@ -389,9 +387,8 @@
         "ROOT-2020"
       ],
       "default_product_role": "role_unresolved",
-      "rationale": "Dual-transmitter cells exist, but their biology does not validate this zero-observation human label.",
+      "rationale": "Dual-transmitter cells exist, but their biology does not validate this human label.",
       "limitations": [
-        "Zero annotated donors and observations.",
         "Require same-cell/source evidence before distinguishing biology from technical mixture."
       ]
     },
@@ -477,7 +474,6 @@
       "default_product_role": "known_off_target",
       "rationale": "A coordinated myelin-associated program supports a broad descriptive identity.",
       "limitations": [
-        "Only two annotated donors; independent three-way donor calibration/test support is not estimable for this class.",
         "Expression does not prove myelination function or clinical maturity.",
         "Off-target is a conditional identity policy, not a measured product fraction or a clinical harm claim."
       ]
@@ -719,7 +715,7 @@
       "default_product_role": "role_unresolved",
       "rationale": "Use a supported parent rather than turn historical subtype names into anatomical or product-role claims.",
       "limitations": [
-        "Manual cluster mapping and incomplete historical subtype labels do not establish floor-plate lineage.",
+        "Manual cluster mapping does not establish floor-plate lineage.",
         "Listed markers describe the broad parent, not a validated child-state discriminator.",
         "Independent lineage programs and developmental stage must be assessed separately."
       ]
@@ -749,7 +745,7 @@
       "default_product_role": "role_unresolved",
       "rationale": "Use a supported parent rather than turn historical subtype names into anatomical or product-role claims.",
       "limitations": [
-        "Merged clusters, restricted source ages and historical parent conflicts limit anatomical inference.",
+        "Merged clusters and historical parent conflicts limit anatomical inference.",
         "Listed markers describe the broad parent, not a validated child-state discriminator.",
         "Independent lineage programs and developmental stage must be assessed separately."
       ]
@@ -809,7 +805,7 @@
       "default_product_role": "role_unresolved",
       "rationale": "Use a supported parent rather than turn historical subtype names into anatomical or product-role claims.",
       "limitations": [
-        "Historical mAL to mAP naming and mostly absent earlier subtype labels do not establish alar identity.",
+        "Historical mAL to mAP naming does not establish alar identity.",
         "Listed markers describe the broad parent, not a validated child-state discriminator.",
         "Independent lineage programs and developmental stage must be assessed separately."
       ]

@@ -2,7 +2,7 @@
 
 Maintained design and compiler constraints for the protocol review flow. Current
 configuration is described in [Web setup](web-preview.md); unfinished acceptance
-belongs to the [mainline plan](../plans/step7-evidence-coordinator.md).
+belongs to the [mainline plan](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/plans/step7-evidence-coordinator.md).
 
 ## 1. 要解决的问题与明确非目标
 

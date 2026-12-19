@@ -6,8 +6,8 @@ alias_map:
   Neuron_Chat: Neuron_ChAT
   Neuron_ChAT: Neuron_ChAT
 unresolved_conflicts:
-  - L2 contains 25 historical Radial_Glia-to-Pericyte records pending biological review.
-  - Historical broad and refined labels disagree for 328 RG/Nb-derived profiles.
+  - Radial_Glia-to-Pericyte assignments require biological review.
+  - Review disagreements between broad and refined RG/Nb labels.
 labels:
   - {state_id: L1:Astrocyte, display_name: Astrocyte, level: L1, status: candidate}
   - {state_id: L1:Endothelial_Cell, display_name: Endothelial_Cell, level: L1, status: candidate}

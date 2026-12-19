@@ -55,7 +55,7 @@ The workbench's **报告** entry opens the existing conversation report reader. 
 The `#/r/<research>/reports/<session>` address restores the selected conversation
 and report tab on reload. The session list remains available for other histories;
 a conversation without a report shows its existing empty state.
-See [research workspace](../docs/research-workspace.md) for persistence and limits.
+See [research workspace](https://github.com/starvingarc/BRIDGE/blob/9d7a17d97b2512a826666044ae464cccac4498f2/docs/research-workspace.md) for persistence and limits.
 
 Workbench conversations stay in the existing side drawer. The incubator uses the
 research's fixed conversation; a focused run uses that run's fixed conversation.
@@ -203,10 +203,12 @@ hypothesis, not validated anatomical calibration. Plane offsets are normalized
 display units; no micrometre depth, slice ordering, or cell coordinates are assigned.
 CS14 does not inherit the CS15 hypothesis.
 
-An optional comparison panel reads three fixed images from ignored
+An optional comparison panel reads three images from ignored
 `frontend/private_assets/localization/` through a loopback-only development
-middleware: `section2-tissue-overlay.png`, `atlas-cs15-sagittal-11.jpg`, and
-`atlas-cs15-frontal-24.jpg`. The tissue image is private and must not be committed
+middleware. It uses `tissue-overlay.png`, `atlas-cs15-sagittal-11.jpg` and
+`atlas-cs15-frontal-24.jpg`. If the overlay is missing, a single numbered legacy
+overlay is accepted. Ambiguous matches remain unavailable.
+The tissue image is private and must not be committed
 or published. These evidence files are not imported or copied into builds.
 The panel is a development aid; built previews require their own authorized
 evidence delivery. HDBR reference sections are N727 sagittal image 11 and A352

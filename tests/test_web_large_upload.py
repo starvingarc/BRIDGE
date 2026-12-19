@@ -79,6 +79,7 @@ def expected_safe_500() -> dict:
         "error_id": "request_failed",
         "user_message": "请求未能完成，请稍后重试。",
         "results_state": "unknown",
+        "details": [],
     }
 
 
@@ -286,8 +287,9 @@ def test_upload_stream_does_not_hold_global_lock_and_same_session_does_not_dupli
             assert duplicate.json() == {
                 "error_version": 1,
                 "error_id": "execution_incomplete",
-                "user_message": "这次执行没有完整完成；当前没有可确认的已有结果。",
+                "user_message": "当前工作仍在进行，请等待或先停止。",
                 "results_state": "not_available",
+                "details": [],
             }
             release.set()
             assert first.result(timeout=10).status_code == 200

@@ -178,13 +178,11 @@ def load_pilot_benchmark_spec() -> CellStateBenchmarkSpec:
 
 def load_release_manifest_draft() -> CellStateReleaseManifest:
     payload = _load_resource("release_manifest_v1.0_draft.yaml")
-    if payload.get("per_state_release") == "from_review_draft":
-        review = load_biological_review_draft()
-        payload["per_state_release"] = {
-            card.state_id: "unavailable" if card.n_observations == 0 else "shadow"
-            for card in review.state_reviews
-        }
-    return CellStateReleaseManifest.model_validate(payload)
+    release = CellStateReleaseManifest.model_validate(payload)
+    review = load_biological_review_draft()
+    if set(release.per_state_release) != {card.state_id for card in review.state_reviews}:
+        raise ValueError("draft release must cover all reviewed states")
+    return release
 
 
 def prepare_benchmark_split(
@@ -1721,17 +1719,13 @@ def _marker_predict(
     predict_mask: np.ndarray,
 ) -> tuple[list[str], np.ndarray, np.ndarray]:
     _, cards = load_packaged_marker_programs()
-    observed_states = {
-        card.state_id
-        for card in load_biological_review_draft().state_reviews
-        if card.level == level and card.n_observations > 0
-    }
+    release = load_release_manifest_draft().per_state_release
     gene_index = {gene: index for index, gene in enumerate(genes)}
     labels = []
     columns = []
     query = matrix[predict_mask]
     for card in cards:
-        if card.level != level or card.state_id not in observed_states:
+        if card.level != level or release.get(card.state_id) != "shadow":
             continue
         positive = [gene_index[gene] for gene in card.positive_markers if gene in gene_index]
         if not positive:
